@@ -3668,6 +3668,78 @@ h2 {
 
 }
 
+
+/* ==================================================
+   29. CORREÇÃO DO TERMINAL NO MOBILE
+================================================== */
+
+@media (max-width: 900px) {
+
+    /* Evita o corte das tecnologias */
+
+    #skills .skill-name,
+    #skills .skill-run .skill-name {
+        display: inline-block;
+
+        white-space: nowrap;
+
+        overflow: visible;
+
+        clip-path: none !important;
+        -webkit-clip-path: none !important;
+
+        opacity: 1;
+
+        animation: skillFadeMobile .4s ease both;
+
+        animation-delay: var(--delay, 0ms);
+    }
+
+
+    /* Permite a quebra de linha entre tecnologias */
+
+    #skills .skill-names {
+        white-space: normal;
+
+        overflow-wrap: normal;
+
+        word-break: normal;
+    }
+
+}
+
+
+/* --------------------------------------------------
+   29.1. Animação compatível com Safari
+-------------------------------------------------- */
+
+@keyframes skillFadeMobile {
+
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+
+}
+
+
+/* --------------------------------------------------
+   29.2. Acessibilidade
+-------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #skills .skill-run .skill-name {
+        animation: none !important;
+
+        opacity: 1;
+    }
+
+}
+
 /* ==================================================
    FIM DO ARQUIVO STYLE.CSS
 
