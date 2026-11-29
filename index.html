@@ -8,6 +8,9 @@
 
      Tecnologias: HTML5, CSS3 e JavaScript
      Interface responsiva para desktop e mobile
+
+     Domínio: rianfernandes-dev.vercel.app
+     Hospedagem: Vercel
 =================================================== -->
 
 <html lang="pt-BR">
@@ -40,7 +43,17 @@
 
 
     <!-- ----------------------------------------------
-         01.1. Metadados para compartilhamento
+         01.1. Endereço oficial do portfólio
+    ----------------------------------------------- -->
+
+    <link
+        rel="canonical"
+        href="https://rianfernandes-dev.vercel.app/"
+    >
+
+
+    <!-- ----------------------------------------------
+         01.2. Metadados para compartilhamento
     ----------------------------------------------- -->
 
     <meta
@@ -53,6 +66,13 @@
         content="Desenvolvedor de software em formação com foco em Python, Back-end e desenvolvimento web."
     >
 
+    <meta
+        property="og:url"
+        content="https://rianfernandes-dev.vercel.app/"
+    >
+
+    <meta property="og:site_name" content="RF.dev">
+
     <meta property="og:type" content="website">
 
     <meta property="og:locale" content="pt_BR">
@@ -63,7 +83,9 @@
     =============================================== -->
 
 
-    <!-- 02.1. Favicon -->
+    <!-- ----------------------------------------------
+         02.1. Favicon
+    ----------------------------------------------- -->
 
     <link
         rel="icon"
@@ -71,9 +93,14 @@
     >
 
 
-    <!-- 02.2. Otimização do carregamento das fontes -->
+    <!-- ----------------------------------------------
+         02.2. Otimização do carregamento das fontes
+    ----------------------------------------------- -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
 
     <link
         rel="preconnect"
@@ -82,7 +109,9 @@
     >
 
 
-    <!-- 02.3. Fontes do Google Fonts -->
+    <!-- ----------------------------------------------
+         02.3. Fontes do Google Fonts
+    ----------------------------------------------- -->
 
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap"
@@ -90,9 +119,32 @@
     >
 
 
-    <!-- 02.4. Folha de estilos principal -->
+    <!-- ----------------------------------------------
+         02.4. Folha de estilos principal
+    ----------------------------------------------- -->
 
     <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- ----------------------------------------------
+         02.5. Vercel Web Analytics
+
+         Monitoramento de visitantes, visualizações,
+         dispositivos e origens de tráfego.
+    ----------------------------------------------- -->
+
+    <script>
+
+        window.va = window.va || function () {
+            (window.vaq = window.vaq || []).push(arguments);
+        };
+
+    </script>
+
+    <script
+        defer
+        src="/_vercel/insights/script.js"
+    ></script>
 
 </head>
 
@@ -264,7 +316,10 @@
 
                     <!-- Explorar projetos -->
 
-                    <a class="bt p" href="#projetos">
+                    <a
+                        class="bt p"
+                        href="#projetos"
+                    >
                         Explorar projetos
                     </a>
 
@@ -295,7 +350,10 @@
 
                     <!-- Contato -->
 
-                    <a class="bt" href="#contato">
+                    <a
+                        class="bt"
+                        href="#contato"
+                    >
                         Entrar em contato
                     </a>
 
@@ -304,7 +362,7 @@
 
                     <div class="av">
                         Aberto a oportunidades
-                    </div>  
+                    </div>
 
                 </div>
 
@@ -331,7 +389,9 @@
             <div class="stats">
 
 
-                <!-- 06.1. Formação técnica -->
+                <!-- ----------------------------------
+                     06.1. Formação técnica
+                ----------------------------------- -->
 
                 <div>
 
@@ -344,7 +404,9 @@
                 </div>
 
 
-                <!-- 06.2. Projetos principais -->
+                <!-- ----------------------------------
+                     06.2. Projetos principais
+                ----------------------------------- -->
 
                 <div>
 
@@ -357,7 +419,9 @@
                 </div>
 
 
-                <!-- 06.3. Estudos complementares -->
+                <!-- ----------------------------------
+                     06.3. Estudos complementares
+                ----------------------------------- -->
 
                 <div>
 
@@ -370,7 +434,9 @@
                 </div>
 
 
-                <!-- 06.4. Experiência profissional -->
+                <!-- ----------------------------------
+                     06.4. Experiência profissional
+                ----------------------------------- -->
 
                 <div>
 
@@ -449,8 +515,13 @@
             <h2>Minha stack tecnológica.</h2>
 
 
-            <!-- Terminal de competências.
-                 Conteúdo gerado pelo main.js. -->
+            <!-- --------------------------------------
+                 08.1. Terminal de competências
+
+                 Conteúdo gerado pelo main.js.
+                 Interface e animações definidas
+                 pelo style.css.
+            --------------------------------------- -->
 
             <div class="sk" id="sk"></div>
 
@@ -482,8 +553,16 @@
              10. ÓRBITA 088 — DEMONSTRAÇÃO DESKTOP
         =========================================== -->
 
-        <!-- Interface conceitual e funcionalidades.
-             Conteúdo gerado pelo main.js. -->
+
+        <!-- ------------------------------------------
+             10.1. Interface conceitual
+
+             Conteúdo gerado pelo main.js.
+
+             Inclui destaques das funcionalidades,
+             transições por rolagem, barra de progresso
+             e seleção manual no desktop e mobile.
+        ------------------------------------------- -->
 
         <div id="cases"></div>
 
@@ -550,7 +629,9 @@
                     <div class="pd" id="pd">
 
 
-                        <!-- 11.4. Botões físicos -->
+                        <!-- --------------------------
+                             11.4. Botões físicos
+                        --------------------------- -->
 
                         <i class="sbx phone-silent"></i>
 
@@ -563,7 +644,9 @@
                         <i class="sbx phone-camera-control"></i>
 
 
-                        <!-- 11.5. Moldura do aparelho -->
+                        <!-- --------------------------
+                             11.5. Moldura do aparelho
+                        --------------------------- -->
 
                         <div class="pf">
 
@@ -724,17 +807,23 @@
                                     </div>
 
 
-                                    <!-- 11.7. Dynamic Island -->
+                                    <!-- ----------------------
+                                         11.7. Dynamic Island
+                                    ----------------------- -->
 
                                     <div class="di"></div>
 
 
-                                    <!-- 11.8. Indicador inferior -->
+                                    <!-- ----------------------
+                                         11.8. Indicador inferior
+                                    ----------------------- -->
 
                                     <div class="hi"></div>
 
 
-                                    <!-- 11.9. Iniciar demonstração -->
+                                    <!-- ----------------------
+                                         11.9. Iniciar demonstração
+                                    ----------------------- -->
 
                                     <button
                                         type="button"
@@ -761,15 +850,13 @@
 
         <!-- ------------------------------------------
              11.10. Detalhes técnicos da Órbita 088
-        ------------------------------------------- -->
 
-        <!-- Problema, solução, aprendizados, próximas
+             Problema, solução, aprendizados, próximas
              etapas, tecnologias e código-fonte.
 
              Conteúdo gerado pelo main.js.
-
-             Distribuição responsiva definida no CSS.
-        -->
+             Distribuição definida pelo style.css.
+        ------------------------------------------- -->
 
         <div class="cdet" id="cdet0"></div>
 
@@ -823,7 +910,8 @@
             <div class="tw" id="term">
 
 
-                <!-- Cabeçalho do terminal -->
+                <!-- Cabeçalho do terminal
+                     Interface padronizada estilo macOS -->
 
                 <div class="tbar">
 
@@ -842,14 +930,13 @@
 
                 <!-- ----------------------------------
                      12.4. Funcionalidades do sistema
+
+                     Botões gerados pelo
+                     barbearia-demo.js.
+
+                     Distribuição responsiva
+                     controlada pelo style.css.
                 ----------------------------------- -->
-
-                <!-- Botões gerados pelo barbearia-demo.js.
-
-                     A distribuição responsiva e a
-                     padronização dos botões são
-                     controladas pelo style.css.
-                -->
 
                 <div
                     class="ttabs"
@@ -886,13 +973,12 @@
 
         <!-- ------------------------------------------
              12.7. Detalhes técnicos da barbearia
-        ------------------------------------------- -->
 
-        <!-- Conteúdo gerado pelo main.js.
+             Conteúdo gerado pelo main.js.
 
              Organização dos cartões e botão do GitHub
-             definidos no style.css.
-        -->
+             definidos pelo style.css.
+        ------------------------------------------- -->
 
         <div class="cdet" id="cdet1"></div>
 
@@ -908,7 +994,11 @@
             <h2>Estudos e próximos projetos.</h2>
 
 
-            <!-- Cards gerados pelo main.js -->
+            <!-- --------------------------------------
+                 13.1. Cards dos projetos complementares
+
+                 Conteúdo gerado pelo main.js.
+            --------------------------------------- -->
 
             <div class="sec2" id="sec2"></div>
 
@@ -926,7 +1016,11 @@
             <h2>Da infraestrutura ao software.</h2>
 
 
-            <!-- Linha do tempo gerada pelo main.js -->
+            <!-- --------------------------------------
+                 14.1. Linha do tempo profissional
+
+                 Conteúdo gerado pelo main.js.
+            --------------------------------------- -->
 
             <div class="tl" id="tl"></div>
 
@@ -996,18 +1090,17 @@
             <h2>Vamos conversar.</h2>
 
             <p class="contact-description">
-                 Disponível para oportunidades em desenvolvimento de software.
+                Disponível para oportunidades em desenvolvimento de software.
             </p>
 
 
             <!-- --------------------------------------
                  16.2. Botões de contato padronizados
-            --------------------------------------- -->
 
-            <!-- Todos os botões utilizam a mesma classe,
-                 permitindo a padronização de tamanho,
-                 cor, bordas e efeitos pelo style.css.
-            -->
+                 Todos os botões utilizam a mesma
+                 classe para manter a padronização
+                 de tamanho, cor, bordas e efeitos.
+            --------------------------------------- -->
 
             <div class="cta contact-buttons">
 
@@ -1057,17 +1150,26 @@
         <footer class="site-footer">
 
 
-            <!-- 17.1. Identidade visual -->
+            <!-- --------------------------------------
+                 17.1. Identidade visual
+            --------------------------------------- -->
 
             <a class="logo" href="#top">RF<i>.</i>dev</a>
 
 
-            <!-- 17.2. Identificação do desenvolvedor -->
+            <!-- --------------------------------------
+                 17.2. Identificação do desenvolvedor
+            --------------------------------------- -->
 
             <p>Desenvolvido por Rian Fernandes.</p>
 
 
-            <!-- 17.3. Direitos autorais -->
+            <!-- --------------------------------------
+                 17.3. Direitos autorais
+
+                 Ano atualizado automaticamente
+                 pelo main.js.
+            --------------------------------------- -->
 
             <p>
 
@@ -1078,14 +1180,15 @@
             </p>
 
 
-            <!-- 17.4. Retorno ao início -->
+            <!-- --------------------------------------
+                 17.4. Retorno ao início
+            --------------------------------------- -->
 
             <a class="back-to-top" href="#top">
                 Voltar ao topo ↑
             </a>
 
         </footer>
-
 
     </main>
 
@@ -1099,17 +1202,23 @@
     =============================================== -->
 
 
-    <!-- 18.1. Demonstração interativa da Órbita 088 -->
+    <!-- ----------------------------------------------
+         18.1. Demonstração interativa da Órbita 088
+    ----------------------------------------------- -->
 
     <script src="js/orbita-demo.js"></script>
 
 
-    <!-- 18.2. Terminal interativo da barbearia -->
+    <!-- ----------------------------------------------
+         18.2. Terminal interativo da barbearia
+    ----------------------------------------------- -->
 
     <script src="js/barbearia-demo.js"></script>
 
 
-    <!-- 18.3. Funcionalidades principais do portfólio -->
+    <!-- ----------------------------------------------
+         18.3. Funcionalidades principais do portfólio
+    ----------------------------------------------- -->
 
     <script src="js/main.js"></script>
 
@@ -1120,4 +1229,6 @@
 
 <!-- ==================================================
      FIM DO ARQUIVO INDEX.HTML
+
+     RF.DEV — PORTFÓLIO PROFISSIONAL
 =================================================== -->
