@@ -2,105 +2,74 @@
 <!DOCTYPE html>
 
 <!-- ==================================================
-     RF.DEV | PORTFÓLIO PROFISSIONAL
-     Arquivo: index.html
+     RF.DEV | PORTFÓLIO PROFISSIONAL 2.0
      Desenvolvedor: Rian Fernandes
-
-     Tecnologias: HTML5, CSS3 e JavaScript
-     Interface responsiva para desktop e mobile
-
-     Domínio: rianfernandes-dev.vercel.app
-     Hospedagem: Vercel
+     Arquivo: index.html
 =================================================== -->
 
 <html lang="pt-BR">
 
 <head>
 
-    <!-- ==============================================
-         01. CONFIGURAÇÕES E METADADOS
-    =============================================== -->
+    <!-- 01. CONFIGURAÇÕES E SEO -->
 
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
 
     <meta
         name="viewport"
-        content="width=device-width,initial-scale=1,viewport-fit=cover"
+        content="width=device-width, initial-scale=1, viewport-fit=cover"
     >
 
     <title>Rian Fernandes | Desenvolvedor de Software em Formação</title>
 
     <meta
         name="description"
-        content="Portfólio profissional de Rian Fernandes, desenvolvedor de software em formação com foco em Python, Back-end, bancos de dados e desenvolvimento de aplicações web."
+        content="Portfólio profissional de Rian Fernandes, desenvolvedor em formação com foco em Python, Back-end, SQL e desenvolvimento web."
     >
 
     <meta name="author" content="Rian Fernandes">
-
     <meta name="theme-color" content="#080A0F">
-
     <meta name="robots" content="index, follow">
-
-
-    <!-- ----------------------------------------------
-         01.1. Endereço oficial do portfólio
-    ----------------------------------------------- -->
 
     <link
         rel="canonical"
         href="https://rianfernandes-dev.vercel.app/"
     >
 
+    <!-- 01.1. Open Graph -->
 
-    <!-- ----------------------------------------------
-         01.2. Metadados para compartilhamento
-    ----------------------------------------------- -->
-
-    <meta
-        property="og:title"
-        content="RF.dev | Rian Fernandes"
-    >
+    <meta property="og:title" content="RF.dev | Rian Fernandes">
 
     <meta
         property="og:description"
-        content="Desenvolvedor de software em formação com foco em Python, Back-end e desenvolvimento web."
+        content="Projetos de software, Python e desenvolvimento web."
     >
+
+    <meta property="og:type" content="website">
 
     <meta
         property="og:url"
         content="https://rianfernandes-dev.vercel.app/"
     >
 
+    <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="RF.dev">
 
-    <meta property="og:type" content="website">
+    <meta
+        property="og:image"
+        content="https://rianfernandes-dev.vercel.app/assets/images/avatar-rfdev.webp"
+    >
 
-    <meta property="og:locale" content="pt_BR">
-
-
-    <!-- ==============================================
-         02. IDENTIDADE VISUAL E ESTILIZAÇÃO
-    =============================================== -->
-
-
-    <!-- ----------------------------------------------
-         02.1. Favicon
-    ----------------------------------------------- -->
+    <!-- 01.2. Favicon -->
 
     <link
         rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563EB'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>RF</text></svg>"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3ERF%3C/text%3E%3C/svg%3E"
     >
 
+    <!-- 01.3. Tipografia -->
 
-    <!-- ----------------------------------------------
-         02.2. Otimização do carregamento das fontes
-    ----------------------------------------------- -->
-
-    <link
-        rel="preconnect"
-        href="https://fonts.googleapis.com"
-    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
 
     <link
         rel="preconnect"
@@ -108,730 +77,431 @@
         crossorigin
     >
 
-
-    <!-- ----------------------------------------------
-         02.3. Fontes do Google Fonts
-    ----------------------------------------------- -->
-
     <link
-        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
         rel="stylesheet"
     >
 
-
-    <!-- ----------------------------------------------
-         02.4. Folha de estilos principal
-    ----------------------------------------------- -->
-
     <link rel="stylesheet" href="css/style.css">
 
-
-    <!-- ----------------------------------------------
-         02.5. Vercel Web Analytics
-
-         Monitoramento de visitantes, visualizações,
-         dispositivos e origens de tráfego.
-    ----------------------------------------------- -->
+    <!-- 01.4. Vercel Web Analytics -->
 
     <script>
-
         window.va = window.va || function () {
             (window.vaq = window.vaq || []).push(arguments);
         };
-
     </script>
 
-    <script
-        defer
-        src="/_vercel/insights/script.js"
-    ></script>
+    <script defer src="/_vercel/insights/script.js"></script>
 
 </head>
 
-
 <body>
 
-
     <!-- ==============================================
-         03. MENU DE NAVEGAÇÃO
+         02. NAVEGAÇÃO PRINCIPAL
     =============================================== -->
 
-    <nav aria-label="Navegação principal">
+    <header id="site-header">
 
+        <nav aria-label="Navegação principal">
 
-        <!-- ------------------------------------------
-             03.1. Logotipo
-        ------------------------------------------- -->
+            <a class="logo" href="#inicio">
+                RF<span class="accent">.</span>dev
+            </a>
 
-        <a class="logo" href="#top">RF<i>.</i>dev</a>
+            <div class="navlinks">
 
+                <a href="#inicio" data-i18n="home">Início</a>
 
-        <!-- ------------------------------------------
-             03.2. Seletor de idiomas
-        ------------------------------------------- -->
+                <a href="#projetos" data-i18n="projects">
+                    Projetos
+                </a>
 
-        <div
-            class="lg"
-            role="group"
-            aria-label="Idioma / Language"
-        >
+                <a href="#skills" data-i18n="technologies">
+                    Tecnologias
+                </a>
 
-            <button
-                type="button"
-                id="lp"
-                aria-pressed="true"
-            >
-                PT-BR
-            </button>
+                <a href="#sobre" data-i18n="about">Sobre</a>
 
-            <button
-                type="button"
-                id="le"
-                aria-pressed="false"
-            >
-                EN-US
-            </button>
-
-        </div>
-
-
-        <!-- ------------------------------------------
-             03.3. Botão do menu mobile
-        ------------------------------------------- -->
-
-        <button
-            type="button"
-            id="mb"
-            aria-expanded="false"
-            aria-controls="lk"
-        >
-            Menu
-        </button>
-
-
-        <!-- ------------------------------------------
-             03.4. Links de navegação
-        ------------------------------------------- -->
-
-        <div class="links" id="lk">
-
-            <a href="#sobre">Sobre</a>
-
-            <a href="#skills">Competências</a>
-
-            <a href="#projetos">Projetos</a>
-
-            <a href="#trajetoria">Trajetória</a>
-
-            <a href="#contato">Contato</a>
-
-        </div>
-
-    </nav>
-
-
-    <!-- ==============================================
-         04. HERO — APRESENTAÇÃO CINEMATOGRÁFICA
-    =============================================== -->
-
-    <header class="hero" id="top">
-
-        <div class="stick">
-
-
-            <!-- --------------------------------------
-                 04.1. Letreiro de fundo
-            --------------------------------------- -->
-
-            <div class="t back" aria-hidden="true">
-
-                <span>SOFTWARE</span>
-
-                <span>DEVELOPER</span>
+                <a href="#contato" data-i18n="contact">Contato</a>
 
             </div>
 
+            <div class="language-switch" role="group" aria-label="Idioma">
 
-            <!-- --------------------------------------
-                 04.2. Fotografia profissional
-            --------------------------------------- -->
+                <button
+                    id="lang-pt"
+                    type="button"
+                    aria-pressed="true"
+                >PT</button>
 
-            <div class="photo" id="ph">
-
-                <img
-                    src="assets/images/retrato-profissional.webp"
-                    alt="Retrato de Rian Fernandes em blazer grafite e óculos, com luz azul lateral"
-                    width="773"
-                    height="1014"
-                    fetchpriority="high"
-                >
-
-            </div>
-
-
-            <!-- --------------------------------------
-                 04.3. Letreiro frontal animado
-            --------------------------------------- -->
-
-            <div class="t front" aria-hidden="true">
-
-                <span>SOFTWARE</span>
-
-                <span>DEVELOPER</span>
+                <button
+                    id="lang-en"
+                    type="button"
+                    aria-pressed="false"
+                >EN</button>
 
             </div>
 
-
-            <!-- --------------------------------------
-                 04.4. Informações profissionais
-            --------------------------------------- -->
-
-            <div class="info" id="inf">
-
-                <div>
-
-                    <h1>RIAN FERNANDES</h1>
-
-                    <div class="sub">
-                        Desenvolvedor de Software em Formação
-                    </div>
-
-                    <div class="sub hero-specialties">
-                        Back-end Python | Desenvolvimento Web | Banco de Dados
-                    </div>
-
-                    <p>
-                        Transformando problemas reais em soluções digitais.
-                    </p>
-
-                </div>
-
-
-                <!-- ----------------------------------
-                     04.5. Botões de ação
-                ----------------------------------- -->
-
-                <div class="cta">
-
-
-                    <!-- Explorar projetos -->
-
-                    <a
-                        class="bt p"
-                        href="#projetos"
-                    >
-                        Explorar projetos
-                    </a>
-
-
-                    <!-- GitHub -->
-
-                    <a
-                        class="bt"
-                        href="https://github.com/RianFernandes69"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        GitHub
-                    </a>
-
-
-                    <!-- LinkedIn -->
-
-                    <a
-                        class="bt"
-                        href="https://www.linkedin.com/in/rian-fernandes-227218297/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        LinkedIn
-                    </a>
-
-
-                    <!-- Contato -->
-
-                    <a
-                        class="bt"
-                        href="#contato"
-                    >
-                        Entrar em contato
-                    </a>
-
-
-                    <!-- Disponibilidade profissional -->
-
-                    <div class="av">
-                        Aberto a oportunidades
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
+        </nav>
 
     </header>
 
-
-    <!-- ==============================================
-         05. CONTEÚDO PRINCIPAL
-    =============================================== -->
-
-    <main class="over" id="main">
-
+    <main class="wrap">
 
         <!-- ==========================================
-             06. INDICADORES PROFISSIONAIS
+             03. APRESENTAÇÃO PROFISSIONAL
         =========================================== -->
 
-        <section class="stats-section">
+        <div class="hero" id="inicio">
 
-            <div class="stats">
+            <div class="hero-copy">
 
+                <div class="status">
 
-                <!-- ----------------------------------
-                     06.1. Formação técnica
-                ----------------------------------- -->
+                    <i class="dot"></i>
 
-                <div>
-
-                    <b>2021</b>
-
-                    <small>
-                        conclusão do curso técnico em Redes de Computadores
-                    </small>
+                    <span data-i18n="availability">
+                        Aberto a oportunidades
+                    </span>
 
                 </div>
 
+                <h1>
+                    Software<span>Developer.</span>
+                </h1>
 
-                <!-- ----------------------------------
-                     06.2. Projetos principais
-                ----------------------------------- -->
-
-                <div>
-
-                    <b>2</b>
-
-                    <small>
-                        projetos principais apresentados
-                    </small>
-
+                <div class="mono">
+                    RIAN FERNANDES / BACK-END &amp; WEB
                 </div>
 
-
-                <!-- ----------------------------------
-                     06.3. Estudos complementares
-                ----------------------------------- -->
-
-                <div>
-
-                    <b>4</b>
-
-                    <small>
-                        estudos complementares em Python/SQL
-                    </small>
-
-                </div>
-
-
-                <!-- ----------------------------------
-                     06.4. Experiência profissional
-                ----------------------------------- -->
-
-                <div>
-
-                    <b>5</b>
-
-                    <small>
-                        experiências profissionais anteriores e atual
-                    </small>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             07. SOBRE MIM
-        =========================================== -->
-
-        <section id="sobre">
-
-            <div class="k">01 / SOBRE</div>
-
-            <h2>Tecnologia a partir de problemas reais.</h2>
-
-            <div class="two">
-
-
-                <!-- ----------------------------------
-                     07.1. Apresentação e experiência
-                ----------------------------------- -->
-
-                <div>
-
-                    <p>
-                        Sou desenvolvedor de software em formação, técnico em Redes de Computadores, com foco em Back-end e na construção de aplicações web.
-                    </p>
-
-                    <p>
-                        Minha trajetória passa por suporte técnico, infraestrutura de redes, processos administrativos, atendimento ao cliente e hotelaria. Hoje sou recepcionista na Pousada Gruta, em contato direto com as demandas de um negócio real.
-                    </p>
-
-                </div>
-
-
-                <!-- ----------------------------------
-                     07.2. Estudos e objetivos
-                ----------------------------------- -->
-
-                <div>
-
-                    <p>
-                        Estudo Python, SQL, bancos de dados, HTML, CSS, JavaScript e Git/GitHub, e estou expandindo para React e Node.js.
-                    </p>
-
-                    <p>
-                        Desenvolvo projetos autorais de sistemas de gerenciamento, plataformas comerciais e painéis administrativos. Quero entrar no mercado de software contribuindo com soluções eficientes e intuitivas, evoluindo a cada projeto.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================================
-             08. COMPETÊNCIAS E STACK TECNOLÓGICA
-        =========================================== -->
-
-        <section id="skills">
-
-            <div class="k">02 / COMPETÊNCIAS</div>
-
-            <h2>Minha stack tecnológica.</h2>
-
-
-            <!-- --------------------------------------
-                 08.1. Terminal de competências
-
-                 Conteúdo gerado pelo main.js.
-                 Interface e animações definidas
-                 pelo style.css.
-            --------------------------------------- -->
-
-            <div class="sk" id="sk"></div>
-
-        </section>
-
-
-        <!-- ==========================================
-             09. PROJETOS — INTRODUÇÃO
-        =========================================== -->
-
-        <section id="projetos" class="projects-intro">
-
-            <div class="k">03 / PROJETOS</div>
-
-            <h2>Estudos de caso.</h2>
-
-            <p class="projects-description">
-                Conheça meus projetos autorais, suas funcionalidades, tecnologias utilizadas e os aprendizados adquiridos durante o desenvolvimento.
-            </p>
-
-            <p class="projects-notice">
-                As demonstrações conceituais representam funcionalidades existentes ou planejadas, conforme indicado em cada projeto.
-            </p>
-
-        </section>
-
-
-        <!-- ==========================================
-             10. ÓRBITA 088 — DEMONSTRAÇÃO DESKTOP
-        =========================================== -->
-
-
-        <!-- ------------------------------------------
-             10.1. Interface conceitual
-
-             Conteúdo gerado pelo main.js.
-
-             Inclui destaques das funcionalidades,
-             transições por rolagem, barra de progresso
-             e seleção manual no desktop e mobile.
-        ------------------------------------------- -->
-
-        <div id="cases"></div>
-
-
-        <!-- ==========================================
-             11. ÓRBITA 088 — DEMONSTRAÇÃO MOBILE
-        =========================================== -->
-
-        <section id="orbita-phone" class="ph-sec">
-
-
-            <!-- --------------------------------------
-                 11.1. Apresentação do projeto
-            --------------------------------------- -->
-
-            <div class="phl">
-
-                <span class="bd pr">
-                    EM DESENVOLVIMENTO
-                </span>
-
-                <h3>Órbita 088 no celular</h3>
-
-                <p>
-                    Role dentro do aparelho, filtre o cardápio e use o menu. É uma demonstração conceitual: o carrinho é a simulação de uma funcionalidade planejada e nenhum pedido é enviado ao WhatsApp.
+                <p data-i18n="heroDescription">
+                    Desenvolvedor em formação. Transformando problemas reais
+                    em soluções digitais com Python, bancos de dados e
+                    tecnologias web.
                 </p>
 
+                <div class="actions">
 
-                <!-- ----------------------------------
-                     11.2. Controles da demonstração
-                ----------------------------------- -->
+                    <a
+                        class="btn primary"
+                        href="#projetos"
+                        data-i18n="explore"
+                    >Explorar projetos ↓</a>
 
-                <div class="cta cta-left">
+                    <a
+                        class="btn"
+                        href="https://github.com/RianFernandes69"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >GitHub ↗</a>
 
-                    <button
-                        type="button"
-                        class="bt p"
-                        id="play2"
-                    >
-                        Experimentar
-                    </button>
+                    <a
+                        class="btn"
+                        href="https://www.linkedin.com/in/rian-fernandes-227218297/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >LinkedIn ↗</a>
 
-                    <button
-                        type="button"
-                        class="bt"
-                        id="fsb"
-                    >
-                        Abrir em tela cheia
-                    </button>
+                </div>
+
+                <div class="quick">
+
+                    <a href="#skills" data-i18n="quickSkills">
+                        01 / Tecnologias ↓
+                    </a>
+
+                    <a href="#sobre" data-i18n="quickAbout">
+                        02 / Trajetória ↓
+                    </a>
+
+                    <a href="#contato" data-i18n="quickContact">
+                        03 / Contato ↓
+                    </a>
 
                 </div>
 
             </div>
 
+            <img
+                class="hero-avatar"
+                src="assets/images/avatar-rfdev.webp"
+                alt="Avatar pixel art de Rian Fernandes programando"
+                width="960"
+                height="877"
+                fetchpriority="high"
+            >
 
-            <!-- --------------------------------------
-                 11.3. Estrutura do iPhone interativo
-            --------------------------------------- -->
+        </div>
 
-            <div class="phr">
+        <!-- ==========================================
+             04. PROJETOS
+        =========================================== -->
 
-                <div class="pw" id="pw">
+        <section id="projetos">
 
-                    <div class="pd" id="pd">
+            <div class="eyebrow" data-i18n="projectsLabel">
+                01 / PROJETOS
+            </div>
 
+            <h2 data-i18n="selectedWork">
+                Trabalhos selecionados.
+            </h2>
 
-                        <!-- --------------------------
-                             11.4. Botões físicos
-                        --------------------------- -->
+            <!-- 04.1. Órbita 088 -->
 
-                        <i class="sbx phone-silent"></i>
+            <article class="project">
 
-                        <i class="sbx phone-volume-up"></i>
+                <div class="projecthead">
 
-                        <i class="sbx phone-volume-down"></i>
+                    <div>
 
-                        <i class="sbx phone-power"></i>
+                        <div class="mono muted">WEB / 01</div>
 
-                        <i class="sbx phone-camera-control"></i>
+                        <h3>Órbita 088</h3>
 
+                        <p data-i18n="orbitaDescription">
+                            Cardápio digital para uma hamburgueria real.
+                        </p>
 
-                        <!-- --------------------------
-                             11.5. Moldura do aparelho
-                        --------------------------- -->
+                    </div>
 
-                        <div class="pf">
+                    <span class="tag" data-i18n="development">
+                        ● EM DESENVOLVIMENTO
+                    </span>
 
-                            <div class="pb">
+                </div>
 
-                                <div class="ps" id="ps">
+                <!-- 04.2. Demonstração desktop -->
 
+                <div class="window">
 
-                                    <!-- Imagem inicial -->
+                    <div class="bar">
 
-                                    <img
-                                        class="po"
-                                        id="po"
-                                        src="assets/images/orbita-mobile.webp"
-                                        alt="Captura da demonstração conceitual da Órbita 088"
-                                        width="402"
-                                        height="874"
-                                        loading="lazy"
-                                        decoding="async"
+                        <i class="ball"></i>
+                        <i class="ball"></i>
+                        <i class="ball"></i>
+
+                        <span>orbita-088 / demo</span>
+
+                    </div>
+
+                    <div class="orb">
+
+                        <div class="orbnav">
+
+                            <b>ÓRBITA <span class="orange">088</span></b>
+
+                            <span data-i18n="menuCart">
+                                Cardápio · Carrinho
+                            </span>
+
+                        </div>
+
+                        <div class="orbgrid" id="mock">
+
+                            <div>
+
+                                <div class="orbhero" id="f0">
+
+                                    <strong>
+
+                                        <span data-i18n="flavor">
+                                            Sabor em
+                                        </span>
+
+                                        <br>
+
+                                        <span class="orange" data-i18n="orbit">
+                                            órbita.
+                                        </span>
+
+                                    </strong>
+
+                                    <svg
+                                        class="burger"
+                                        viewBox="0 0 100 75"
+                                        aria-hidden="true"
                                     >
 
+                                        <path
+                                            d="M5 30Q50 -15 95 30Z"
+                                            fill="#D99239"
+                                        />
 
-                                    <!-- Área interativa -->
+                                        <path
+                                            d="M5 34Q25 27 47 35T95 34V40H5Z"
+                                            fill="#599E43"
+                                        />
 
-                                    <div id="demo"></div>
+                                        <rect
+                                            x="6" y="43"
+                                            width="88" height="10"
+                                            rx="4"
+                                            fill="#643921"
+                                        />
 
+                                        <path
+                                            d="M8 54H92L66 63 40 57 8 61Z"
+                                            fill="#E4AD34"
+                                        />
 
-                                    <!-- ======================
-                                         11.6. Barra de status
-                                    ======================= -->
+                                        <rect
+                                            x="5" y="63"
+                                            width="90" height="12"
+                                            rx="6"
+                                            fill="#CE8D3E"
+                                        />
 
-                                    <div class="sbar">
+                                    </svg>
 
+                                </div>
 
-                                        <!-- Horário -->
+                                <div class="products" id="f1"></div>
+
+                            </div>
+
+                            <div class="cart">
+
+                                <div id="f2">
+
+                                    <b class="orange" data-i18n="cart">
+                                        Carrinho
+                                    </b>
+
+                                    <p data-i18n="classicItem">1× Clássico</p>
+
+                                    <p>1× Bacon</p>
+
+                                    <b>R$ 58,00</b>
+
+                                </div>
+
+                                <div class="wa" id="f3" data-i18n="order">
+                                    Pedir no WhatsApp
+                                </div>
+
+                            </div>
+
+                            <div class="highlight" id="highlight"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- 04.3. Controles -->
+
+                <div class="controls" id="steps">
+
+                    <button class="btn" type="button" data-i18n="home">
+                        Início
+                    </button>
+
+                    <button class="btn" type="button" data-i18n="menu">
+                        Cardápio
+                    </button>
+
+                    <button class="btn" type="button" data-i18n="cart">
+                        Carrinho
+                    </button>
+
+                    <button class="btn" type="button">
+                        WhatsApp
+                    </button>
+
+                </div>
+
+                <div class="progress">
+                    <i id="progress"></i>
+                </div>
+
+                <div class="foot">
+
+                    <div class="actions">
+
+                        <button class="btn" id="auto" type="button">
+                            Ⅱ Pausar animação
+                        </button>
+
+                        <button
+                            class="btn"
+                            id="phonebtn"
+                            type="button"
+                            aria-expanded="false"
+                        >▯ Testar mobile</button>
+
+                        <a
+                            class="btn"
+                            href="https://github.com/RianFernandes69/orbita-088"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-i18n="sourceCode"
+                        >Código ↗</a>
+
+                    </div>
+
+                    <!-- 04.4. iPhone interativo -->
+
+                    <div id="phonepanel" hidden>
+
+                        <div class="mobile-copy">
+
+                            <div class="mono accent" data-i18n="mobileLabel">
+                                DEMONSTRAÇÃO MOBILE
+                            </div>
+
+                            <h3 data-i18n="mobileTitle">
+                                Órbita 088 no celular.
+                            </h3>
+
+                            <p data-i18n="mobileDescription">
+                                Explore o cardápio, filtre os produtos e monte
+                                seu pedido. Role dentro do aparelho ou abra
+                                a experiência em tela cheia.
+                            </p>
+
+                            <button
+                                class="btn primary"
+                                id="mobilefull"
+                                type="button"
+                                data-i18n="fullscreen"
+                            >Abrir em tela cheia ↗</button>
+
+                            <p class="demo-notice" data-i18n="demoNotice">
+                                Demonstração conceitual. Nenhum pedido real é enviado.
+                            </p>
+
+                        </div>
+
+                        <div class="mobile-device">
+
+                            <i class="mobile-side"></i>
+                            <i class="mobile-side two"></i>
+                            <i class="mobile-side three"></i>
+                            <i class="mobile-side power"></i>
+
+                            <div class="mobile-bezel">
+
+                                <div class="mobile-screen">
+
+                                    <div class="mobile-status">
 
                                         <span>9:41</span>
 
-
-                                        <!-- Indicadores -->
-
-                                        <span>
-
-
-                                            <!-- Sinal de rede -->
-
-                                            <svg
-                                                width="18"
-                                                height="12"
-                                                viewBox="0 0 18 12"
-                                                fill="#fff"
-                                                aria-hidden="true"
-                                            >
-
-                                                <rect
-                                                    y="8"
-                                                    width="3"
-                                                    height="4"
-                                                    rx="1"
-                                                />
-
-                                                <rect
-                                                    x="5"
-                                                    y="5"
-                                                    width="3"
-                                                    height="7"
-                                                    rx="1"
-                                                />
-
-                                                <rect
-                                                    x="10"
-                                                    y="2"
-                                                    width="3"
-                                                    height="10"
-                                                    rx="1"
-                                                />
-
-                                                <rect
-                                                    x="15"
-                                                    width="3"
-                                                    height="12"
-                                                    rx="1"
-                                                />
-
-                                            </svg>
-
-
-                                            <!-- Sinal Wi-Fi -->
-
-                                            <svg
-                                                width="17"
-                                                height="12"
-                                                viewBox="0 0 17 12"
-                                                fill="none"
-                                                stroke="#fff"
-                                                stroke-width="1.8"
-                                                stroke-linecap="round"
-                                                aria-hidden="true"
-                                            >
-
-                                                <path
-                                                    d="M1 4.2a10 10 0 0 1 15 0M3.7 7a6 6 0 0 1 9.6 0"
-                                                />
-
-                                                <circle
-                                                    cx="8.5"
-                                                    cy="10"
-                                                    r="1"
-                                                    fill="#fff"
-                                                />
-
-                                            </svg>
-
-
-                                            <!-- Bateria -->
-
-                                            <svg
-                                                width="27"
-                                                height="13"
-                                                viewBox="0 0 27 13"
-                                                aria-hidden="true"
-                                            >
-
-                                                <rect
-                                                    x=".5"
-                                                    y=".5"
-                                                    width="23"
-                                                    height="12"
-                                                    rx="3.5"
-                                                    fill="none"
-                                                    stroke="#fff"
-                                                    opacity=".5"
-                                                />
-
-                                                <rect
-                                                    x="2"
-                                                    y="2"
-                                                    width="20"
-                                                    height="9"
-                                                    rx="2.2"
-                                                    fill="#fff"
-                                                />
-
-                                                <rect
-                                                    x="25"
-                                                    y="4.5"
-                                                    width="1.6"
-                                                    height="4"
-                                                    rx=".8"
-                                                    fill="#fff"
-                                                    opacity=".5"
-                                                />
-
-                                            </svg>
-
+                                        <span aria-hidden="true">
+                                            ▮▮▮ ◉ ▰
                                         </span>
 
                                     </div>
 
+                                    <div class="mobile-island"></div>
 
-                                    <!-- ----------------------
-                                         11.7. Dynamic Island
-                                    ----------------------- -->
+                                    <div class="mobile-host" id="mobilehost"></div>
 
-                                    <div class="di"></div>
-
-
-                                    <!-- ----------------------
-                                         11.8. Indicador inferior
-                                    ----------------------- -->
-
-                                    <div class="hi"></div>
-
-
-                                    <!-- ----------------------
-                                         11.9. Iniciar demonstração
-                                    ----------------------- -->
-
-                                    <button
-                                        type="button"
-                                        class="play"
-                                        id="play"
-                                    >
-                                        ▶ Toque para experimentar
-                                    </button>
+                                    <div class="mobile-home"></div>
 
                                 </div>
 
@@ -841,350 +511,280 @@
 
                     </div>
 
+                    <!-- 04.5. Tela cheia -->
+
+                    <dialog class="mobile-dialog" id="mobiledialog">
+
+                        <div class="dialog-top">
+
+                            <span data-i18n="dialogTitle">
+                                Órbita 088 · Demonstração
+                            </span>
+
+                            <button
+                                id="mobileclose"
+                                type="button"
+                                data-i18n="close"
+                            >Fechar ✕</button>
+
+                        </div>
+
+                        <div class="mobile-host" id="fullhost"></div>
+
+                    </dialog>
+
+                    <!-- 04.6. Detalhes técnicos -->
+
+                    <div class="always-visible">
+
+                        <h3 data-i18n="technicalDetails">
+                            Detalhes técnicos
+                        </h3>
+
+                        <p data-i18n="orbitaDetails">
+                            HTML, CSS e JavaScript. Interface mobile-first.
+                            Carrinho e pedidos via WhatsApp são funcionalidades
+                            planejadas, aqui demonstradas conceitualmente.
+                        </p>
+
+                    </div>
+
                 </div>
 
-            </div>
+            </article>
 
-        </section>
+            <!-- ======================================
+                 05. SISTEMA DE BARBEARIA
+            ======================================= -->
 
+            <article class="project">
 
-        <!-- ------------------------------------------
-             11.10. Detalhes técnicos da Órbita 088
+                <div class="projecthead">
 
-             Problema, solução, aprendizados, próximas
-             etapas, tecnologias e código-fonte.
+                    <div>
 
-             Conteúdo gerado pelo main.js.
-             Distribuição definida pelo style.css.
-        ------------------------------------------- -->
+                        <div class="mono muted">PYTHON / 02</div>
 
-        <div class="cdet" id="cdet0"></div>
+                        <h3 data-i18n="barberTitle">
+                            Sistema de barbearia
+                        </h3>
 
+                        <p data-i18n="barberDescription">
+                            Agendamentos, validação e regras de negócio.
+                        </p>
 
-        <!-- ==========================================
-             12. SISTEMA DE GERENCIAMENTO DE BARBEARIA
-        =========================================== -->
+                    </div>
 
-        <section id="barbearia">
-
-
-            <!-- --------------------------------------
-                 12.1. Apresentação do sistema
-            --------------------------------------- -->
-
-            <span class="bd">
-                VERSÃO 1.0 CONCLUÍDA
-            </span>
-
-            <h3 class="h3b">
-                Sistema de gerenciamento de barbearia
-            </h3>
-
-            <p class="lead">
-                Sistema de agendamentos para barbearia desenvolvido em Python, com interface de linha de comando (CLI).
-            </p>
-
-
-            <!-- --------------------------------------
-                 12.2. Repositório do projeto
-            --------------------------------------- -->
-
-            <div class="project-repository">
-
-                <a
-                    class="bt"
-                    href="https://github.com/RianFernandes69/sistema-barbearia"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Ver código no GitHub ↗
-                </a>
-
-            </div>
-
-
-            <!-- --------------------------------------
-                 12.3. Terminal interativo
-            --------------------------------------- -->
-
-            <div class="tw" id="term">
-
-
-                <!-- Cabeçalho do terminal
-                     Interface padronizada estilo macOS -->
-
-                <div class="tbar">
-
-                    <i></i>
-
-                    <i></i>
-
-                    <i></i>
-
-                    <span>
-                        python barbearia_v1.py · sistema-barbearia
+                    <span class="tag success" data-i18n="complete">
+                        ● V1 CONCLUÍDA
                     </span>
 
                 </div>
 
+                <div class="window">
 
-                <!-- ----------------------------------
-                     12.4. Funcionalidades do sistema
+                    <div class="bar">
 
-                     Botões gerados pelo
-                     barbearia-demo.js.
+                        <i class="ball"></i>
+                        <i class="ball"></i>
+                        <i class="ball"></i>
 
-                     Distribuição responsiva
-                     controlada pelo style.css.
-                ----------------------------------- -->
+                        <span>barbearia_v1.py</span>
 
-                <div
-                    class="ttabs"
-                    id="ttabs"
-                    role="tablist"
-                    aria-label="Funcionalidades"
-                ></div>
+                    </div>
 
+                    <div class="terminal" id="term"></div>
 
-                <!-- ----------------------------------
-                     12.5. Área de execução simulada
-                ----------------------------------- -->
-
-                <div
-                    class="tbody"
-                    id="tbody"
-                    data-nt
-                    aria-live="polite"
-                ></div>
-
-
-                <!-- ----------------------------------
-                     12.6. Aviso da demonstração
-                ----------------------------------- -->
-
-                <div class="tfoot">
-                    Simulação em JavaScript baseada nas funcionalidades do sistema. Não executa o código Python do repositório.
                 </div>
+
+                <div class="controls" id="termsteps"></div>
+
+                <div class="foot terminal-actions">
+
+                    <button
+                        class="btn"
+                        id="termauto"
+                        type="button"
+                    >Ⅱ Pausar animação</button>
+
+                    <a
+                        class="btn"
+                        href="https://github.com/RianFernandes69/sistema-barbearia"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-i18n="sourceCode"
+                    >Código ↗</a>
+
+                </div>
+
+                <div class="foot">
+
+                    <div class="always-visible">
+
+                        <h3 data-i18n="technicalDetails">
+                            Detalhes técnicos
+                        </h3>
+
+                        <p data-i18n="barberDetails">
+                            Python · CLI · Validação de dados e prevenção
+                            de conflitos. Integração SQLite planejada.
+                        </p>
+
+                        <p data-i18n="pythonNotice">
+                            Simulação em JavaScript. Não executa o código Python.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <div class="always-visible">
+
+                <h3 data-i18n="otherStudies">Outros estudos</h3>
+
+                <p data-i18n="studies">
+                    Sistema de Anotações · Gerenciador de Jogos ·
+                    SQL e SQLite · Tratamento de exceções
+                </p>
 
             </div>
 
         </section>
 
-
-        <!-- ------------------------------------------
-             12.7. Detalhes técnicos da barbearia
-
-             Conteúdo gerado pelo main.js.
-
-             Organização dos cartões e botão do GitHub
-             definidos pelo style.css.
-        ------------------------------------------- -->
-
-        <div class="cdet" id="cdet1"></div>
-
-
         <!-- ==========================================
-             13. ESTUDOS E PROJETOS COMPLEMENTARES
+             06. TECNOLOGIAS
         =========================================== -->
 
-        <section id="outros">
+        <section id="skills">
 
-            <div class="k">04 / COMPLEMENTARES</div>
+            <div class="eyebrow">02 / STACK</div>
 
-            <h2>Estudos e próximos projetos.</h2>
+            <h2 data-i18n="skillsTitle">Tecnologias.</h2>
 
+            <div class="stack">
 
-            <!-- --------------------------------------
-                 13.1. Cards dos projetos complementares
+                <span>Python</span>
+                <span>SQL</span>
+                <span>SQLite</span>
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Git</span>
+                <span>GitHub</span>
+                <span>VS Code</span>
 
-                 Conteúdo gerado pelo main.js.
-            --------------------------------------- -->
+            </div>
 
-            <div class="sec2" id="sec2"></div>
+            <div class="always-visible">
 
-        </section>
+                <h3 data-i18n="learning">
+                    Em aprendizado e próximos passos
+                </h3>
 
+                <p data-i18n="javascriptLearning">
+                    JavaScript — em aprendizado.
+                </p>
 
-        <!-- ==========================================
-             14. TRAJETÓRIA PROFISSIONAL
-        =========================================== -->
-
-        <section id="trajetoria">
-
-            <div class="k">05 / TRAJETÓRIA</div>
-
-            <h2>Da infraestrutura ao software.</h2>
-
-
-            <!-- --------------------------------------
-                 14.1. Linha do tempo profissional
-
-                 Conteúdo gerado pelo main.js.
-            --------------------------------------- -->
-
-            <div class="tl" id="tl"></div>
-
-        </section>
-
-
-        <!-- ==========================================
-             15. FORMAÇÃO E QUALIFICAÇÕES
-        =========================================== -->
-
-        <section id="formacao">
-
-            <div class="k">06 / FORMAÇÃO</div>
-
-            <h2>Formação e qualificações.</h2>
-
-            <div class="sec2">
-
-
-                <!-- ----------------------------------
-                     15.1. Formação técnica
-                ----------------------------------- -->
-
-                <div>
-
-                    <h3>Técnico em Redes de Computadores</h3>
-
-                    <p>
-                        E.E.E.P. Governador Waldemar Alcântara · 2018–2021 (concluído em março de 2021). Infraestrutura, conectividade, administração de redes e fundamentos de segurança.
-                    </p>
-
-                </div>
-
-
-                <!-- ----------------------------------
-                     15.2. Qualificações complementares
-                ----------------------------------- -->
-
-                <div>
-
-                    <h3>Complementares</h3>
-
-                    <p>
-                        SENAC: Aprendizagem Comercial em Serviços Administrativos · Pacote Office intermediário · Inglês básico · Estudos independentes em desenvolvimento de software.
-                    </p>
-
-                </div>
+                <p>
+                    FastAPI · PostgreSQL · SQLAlchemy · React ·
+                    Node.js · Docker · Pytest
+                </p>
 
             </div>
 
         </section>
 
-
         <!-- ==========================================
-             16. CONTATO E REDES PROFISSIONAIS
+             07. SOBRE E FORMAÇÃO
         =========================================== -->
 
-        <section id="contato">
+        <section id="sobre">
 
+            <div class="eyebrow" data-i18n="aboutLabel">
+                03 / SOBRE
+            </div>
 
-            <!-- --------------------------------------
-                 16.1. Apresentação da seção
-            --------------------------------------- -->
+            <h2 data-i18n="aboutTitle">
+                Da infraestrutura ao software.
+            </h2>
 
-            <div class="k">07 / CONTATO</div>
+            <p class="muted about-description" data-i18n="aboutDescription">
+                Técnico em Redes de Computadores e desenvolvedor em formação.
+                Atualmente recepcionista na Pousada Gruta, busco aplicar minha
+                experiência em negócios e tecnologia na criação de soluções digitais.
+            </p>
 
-            <h2>Vamos conversar.</h2>
+            <div class="always-visible">
 
-            <p class="contact-description">
+                <h3 data-i18n="background">
+                    Trajetória e formação
+                </h3>
+
+                <p data-i18n="education">
+                    2021 — Formação técnica em Redes de Computadores.
+                </p>
+
+                <p data-i18n="experience">
+                    Experiência em suporte técnico, redes, processos
+                    administrativos, atendimento e hotelaria.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+             08. CONTATO
+        =========================================== -->
+
+        <section class="contact" id="contato">
+
+            <div class="eyebrow" data-i18n="contactLabel">
+                04 / CONTATO
+            </div>
+
+            <h2 data-i18n="contactTitle">Vamos conversar.</h2>
+
+            <p class="muted" data-i18n="contactDescription">
                 Disponível para oportunidades em desenvolvimento de software.
             </p>
 
-
-            <!-- --------------------------------------
-                 16.2. Botões de contato padronizados
-
-                 Todos os botões utilizam a mesma
-                 classe para manter a padronização
-                 de tamanho, cor, bordas e efeitos.
-            --------------------------------------- -->
-
-            <div class="cta contact-buttons">
-
-
-                <!-- E-mail -->
+            <div class="actions">
 
                 <a
-                    class="bt"
+                    class="btn primary"
                     href="mailto:rianfernandes902@gmail.com"
-                >
-                    E-mail
-                </a>
-
-
-                <!-- LinkedIn -->
+                    data-i18n="email"
+                >Enviar e-mail ↗</a>
 
                 <a
-                    class="bt"
+                    class="btn"
                     href="https://www.linkedin.com/in/rian-fernandes-227218297/"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
-                    LinkedIn
-                </a>
-
-
-                <!-- GitHub -->
+                >LinkedIn ↗</a>
 
                 <a
-                    class="bt"
+                    class="btn"
                     href="https://github.com/RianFernandes69"
                     target="_blank"
                     rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
+                >GitHub ↗</a>
 
             </div>
 
         </section>
 
-
         <!-- ==========================================
-             17. RODAPÉ PROFISSIONAL
+             09. RODAPÉ
         =========================================== -->
 
         <footer class="site-footer">
 
+            <span id="copyright">© 2026 · RF.dev</span>
 
-            <!-- --------------------------------------
-                 17.1. Identidade visual
-            --------------------------------------- -->
-
-            <a class="logo" href="#top">RF<i>.</i>dev</a>
-
-
-            <!-- --------------------------------------
-                 17.2. Identificação do desenvolvedor
-            --------------------------------------- -->
-
-            <p>Desenvolvido por Rian Fernandes.</p>
-
-
-            <!-- --------------------------------------
-                 17.3. Direitos autorais
-
-                 Ano atualizado automaticamente
-                 pelo main.js.
-            --------------------------------------- -->
-
-            <p>
-
-                © <span id="current-year">2026</span> Rian Fernandes.
-
-                <span>Todos os direitos reservados.</span>
-
-            </p>
-
-
-            <!-- --------------------------------------
-                 17.4. Retorno ao início
-            --------------------------------------- -->
-
-            <a class="back-to-top" href="#top">
+            <a href="#inicio" data-i18n="backToTop">
                 Voltar ao topo ↑
             </a>
 
@@ -1192,43 +792,19 @@
 
     </main>
 
-
     <!-- ==============================================
-         18. ARQUIVOS JAVASCRIPT
+         10. SCRIPTS
 
-         A ordem de carregamento deve ser preservada,
-         pois o main.js depende das funções presentes
-         nos arquivos das demonstrações.
+         O main.js precisa carregar primeiro, pois
+         disponibiliza o sistema de tradução.
     =============================================== -->
-
-
-    <!-- ----------------------------------------------
-         18.1. Demonstração interativa da Órbita 088
-    ----------------------------------------------- -->
-
-    <script src="js/orbita-demo.js"></script>
-
-
-    <!-- ----------------------------------------------
-         18.2. Terminal interativo da barbearia
-    ----------------------------------------------- -->
-
-    <script src="js/barbearia-demo.js"></script>
-
-
-    <!-- ----------------------------------------------
-         18.3. Funcionalidades principais do portfólio
-    ----------------------------------------------- -->
 
     <script src="js/main.js"></script>
 
+    <script src="js/orbita-demo.js"></script>
+
+    <script src="js/barbearia-demo.js"></script>
 
 </body>
 
 </html>
-
-<!-- ==================================================
-     FIM DO ARQUIVO INDEX.HTML
-
-     RF.DEV — PORTFÓLIO PROFISSIONAL
-=================================================== -->

@@ -1,366 +1,610 @@
 
 /* ==================================================
-   RF.DEV | SISTEMA DE GERENCIAMENTO DE BARBEARIA
+   RF.DEV | PORTFÓLIO PROFISSIONAL 2.0
    Arquivo: barbearia-demo.js
-
-   Simulação em JavaScript inspirada no sistema
-   desenvolvido em Python.
-
-   Não executa o código Python real.
 ================================================== */
 
+(() => {
 
-/* ==================================================
-   01. CENÁRIOS DA DEMONSTRAÇÃO
-================================================== */
+    'use strict';
 
-const TS = [
 
-    // Cadastro de cliente
+    /* ==================================================
+       01. CONFIGURAÇÕES
+    ================================================== */
 
-    [
-        'Cadastro de cliente',
-        [
-            ['in', 'Nome do cliente:', 'João Silva'],
+    const $ = selector => document.querySelector(selector);
 
-            ['out', '<span class="ok">✓ Cliente cadastrado.</span>'],
+    const { t, getLanguage } = window.RFDEV;
+
+    const terminal = $('#term');
+
+    const toggle = $('#termauto');
+
+    const controls = $('#termsteps');
+
+    const TYPE_SPEED = 14;
+
+    const LINE_DELAY = 85;
+
+    const STEP_DELAY = 1200;
+
+    const reduced = matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+
+    /* ==================================================
+       02. FUNCIONALIDADES EM PORTUGUÊS E INGLÊS
+    ================================================== */
+
+    const samples = {
+
+        pt: [
 
             [
-                'in',
-                'Serviço [1] Corte  [2] Barba  [3] Corte + barba:',
-                '3'
+
+                'Cadastro',
+
+                'Cliente: Gabriel\n' +
+                'Telefone: informado\n\n' +
+                '✓ Cliente cadastrado.'
+
             ],
 
             [
-                'out',
-                '<span class="ok">✓ Serviço selecionado: Corte + barba</span>'
-            ]
-        ]
-    ],
 
-    // Agendamento
+                'Agendar',
 
-    [
-        'Agendamento',
-        [
-            ['in', 'Data (DD/MM/AAAA):', '05/12/2026'],
+                'Cliente: Gabriel\n' +
+                'Serviço: Corte\n' +
+                'Horário: 08:00\n\n' +
+                '✓ Agendamento confirmado.'
 
-            ['in', 'Horário (HH:MM):', '14:00'],
-
-            [
-                'out',
-                '<span class="ok">✓ Agendamento confirmado: 05/12/2026 às 14:00</span>'
-            ]
-        ]
-    ],
-
-    // Consulta de horários disponíveis
-
-    [
-        'Horários livres',
-        [
-            [
-                'in',
-                'Consultar horários livres em (DD/MM/AAAA):',
-                '05/12/2026'
-            ],
-
-            ['out', 'Horários disponíveis:'],
-
-            [
-                'out',
-                '<span class="hl">09:00  10:00  11:00  15:00  16:00</span>'
-            ]
-        ]
-    ],
-
-    // Prevenção de conflitos
-
-    [
-        'Conflito',
-        [
-            ['in', 'Data (DD/MM/AAAA):', '05/12/2026'],
-
-            ['in', 'Horário (HH:MM):', '14:00'],
-
-            [
-                'out',
-                '<span class="er">✗ Horário indisponível. Escolha outro horário.</span>'
             ],
 
             [
-                'out',
-                'Sugestões: <span class="hl">15:00  16:00</span>'
-            ]
-        ]
-    ],
 
-    // Cancelamento
+                'Horários livres',
 
-    [
-        'Cancelamento',
-        [
-            ['in', 'Cancelar agendamento de:', 'João Silva'],
+                '08:00 — Ocupado\n' +
+                '09:00 — Disponível\n' +
+                '10:00 — Disponível'
 
-            [
-                'out',
-                '<span class="ok">✓ Agendamento de 05/12/2026 às 14:00 cancelado.</span>'
-            ]
-        ]
-    ],
-
-    // Reagendamento
-
-    [
-        'Reagendamento',
-        [
-            ['in', 'Reagendar agendamento de:', 'João Silva'],
-
-            ['in', 'Novo horário (HH:MM):', '15:00'],
-
-            [
-                'out',
-                '<span class="ok">✓ Reagendado para 05/12/2026 às 15:00.</span>'
-            ]
-        ]
-    ],
-
-    // Validação
-
-    [
-        'Validação',
-        [
-            ['in', 'Data (DD/MM/AAAA):', '31/02/2026'],
-
-            [
-                'out',
-                '<span class="er">✗ Data inválida. Use o formato DD/MM/AAAA.</span>'
             ],
 
-            ['in', 'Horário (HH:MM):', '25:99'],
+            [
+
+                'Conflito',
+
+                'Horário solicitado: 08:00\n\n' +
+                '✗ Horário já ocupado.'
+
+            ],
 
             [
-                'out',
-                '<span class="er">✗ Horário inválido. Use o formato HH:MM.</span>'
+
+                'Cancelar',
+
+                'Cliente: Gabriel\n' +
+                'Buscando agendamento...\n\n' +
+                '✓ Cancelamento realizado.'
+
+            ],
+
+            [
+
+                'Reagendar',
+
+                'Horário anterior: 08:00\n' +
+                'Novo horário: 10:00\n\n' +
+                '✓ Reagendamento realizado.'
+
+            ],
+
+            [
+
+                'Validação',
+
+                'Horário informado: 25:00\n\n' +
+                '✗ Horário inválido.'
+
             ]
+
+        ],
+
+
+        /* --------------------------------------------------
+           02.1. Inglês
+        -------------------------------------------------- */
+
+        en: [
+
+            [
+
+                'Register',
+
+                'Client: Gabriel\n' +
+                'Phone: provided\n\n' +
+                '✓ Client registered.'
+
+            ],
+
+            [
+
+                'Book appointment',
+
+                'Client: Gabriel\n' +
+                'Service: Haircut\n' +
+                'Time: 08:00\n\n' +
+                '✓ Appointment confirmed.'
+
+            ],
+
+            [
+
+                'Available times',
+
+                '08:00 — Booked\n' +
+                '09:00 — Available\n' +
+                '10:00 — Available'
+
+            ],
+
+            [
+
+                'Conflict',
+
+                'Requested time: 08:00\n\n' +
+                '✗ Time slot already booked.'
+
+            ],
+
+            [
+
+                'Cancel',
+
+                'Client: Gabriel\n' +
+                'Searching appointment...\n\n' +
+                '✓ Appointment canceled.'
+
+            ],
+
+            [
+
+                'Reschedule',
+
+                'Previous time: 08:00\n' +
+                'New time: 10:00\n\n' +
+                '✓ Appointment rescheduled.'
+
+            ],
+
+            [
+
+                'Validation',
+
+                'Entered time: 25:00\n\n' +
+                '✗ Invalid time.'
+
+            ]
+
         ]
-    ]
 
-];
-
-
-/* ==================================================
-   02. ESTADO E CONFIGURAÇÕES
-================================================== */
-
-let tk = 0;
-
-let tidx = 0;
-
-const rmo = matchMedia(
-    '(prefers-reduced-motion: reduce)'
-).matches;
+    };
 
 
-/* ==================================================
-   03. FUNÇÕES AUXILIARES
-================================================== */
+    /* ==================================================
+       03. ESTADO DA ANIMAÇÃO
+    ================================================== */
 
-const wait = ms => new Promise(resolve => {
+    let step = -1;
 
-    setTimeout(resolve, rmo ? 0 : ms);
+    let playing = !reduced;
 
-});
+    let sequence = 0;
 
+    let typingTimer;
 
-/* ==================================================
-   04. EXECUÇÃO DA DEMONSTRAÇÃO
-================================================== */
+    let nextStep = 0;
 
-async function runT(i) {
+    const buttons = [];
 
-    const b = document.getElementById('tbody');
+    const announcement = document.createElement('div');
 
-    if (!b || !TS[i]) return;
+    announcement.className = 'sr-only';
 
-    const my = ++tk;
+    announcement.setAttribute('role', 'status');
 
-    tidx = i;
+    terminal.after(announcement);
 
-    b.innerHTML =
-        '<div class="d">$ python barbearia_v1.py</div>';
+    function currentSamples() {
 
+        return samples[getLanguage()];
 
-    /* ----------------------------------------------
-       04.1. Atualização da navegação
-    ---------------------------------------------- */
-
-    document.querySelectorAll('#ttabs button')
-        .forEach((x, j) => {
-
-            x.classList.toggle('on', j === i);
-
-            x.setAttribute('aria-selected', j === i);
-
-        });
-
-    await wait(350);
+    }
 
 
-    /* ----------------------------------------------
-       04.2. Processamento das mensagens
-    ---------------------------------------------- */
+    /* ==================================================
+       04. DIGITAÇÃO PROGRESSIVA
+    ================================================== */
 
-    for (const [k, txt, val] of TS[i][1]) {
+    function runTerminal(name, message) {
 
-        if (my !== tk) return;
+        clearTimeout(typingTimer);
 
-        const d = document.createElement('div');
+        const run = ++sequence;
 
-        b.append(d);
+        nextStep = Infinity;
+
+        terminal.replaceChildren();
+
+        announcement.textContent = '';
+
+        const output = document.createElement('span');
+
+        const cursor = document.createElement('span');
+
+        cursor.className = 'typing-cursor';
+
+        cursor.setAttribute('aria-hidden', 'true');
+
+        terminal.append(output, cursor);
+
+        const lines = [
+
+            [
+
+                '❯ ' + name + '\n\n',
+
+                'accent'
+
+            ],
+
+            ...message.split('\n').map(line => [
+
+                line + '\n',
+
+                line.startsWith('✓')
+
+                    ? 'success'
+
+                    : line.startsWith('✗')
+
+                        ? 'error'
+
+                        : ''
+
+            ]),
+
+            [
+
+                '\n❯ ',
+
+                'accent'
+
+            ]
+
+        ];
+
+        let row = 0;
+
+        let position = 0;
+
+        let node;
 
 
-        /* ------------------------------------------
-           04.3. Simulação de entrada de dados
-        ------------------------------------------ */
+        /* 04.1. Digitação */
 
-        if (k === 'in') {
+        function type() {
 
-            d.innerHTML =
-                `<span class="pr">❯</span> ${txt} <span class="v"></span><i class="cu"></i>`;
+            if (run !== sequence) return;
 
-            const v = d.querySelector('.v');
+            if (row >= lines.length) {
 
-            for (const c of val) {
+                announcement.textContent =
 
-                if (my !== tk) return;
+                    name + ': ' + message;
 
-                v.textContent += c;
+                nextStep = performance.now() + STEP_DELAY;
 
-                await wait(55);
+                return;
 
             }
 
-            d.querySelector('.cu').remove();
+            const [line, color] = lines[row];
 
-            await wait(320);
+            const characters = Array.from(line);
+
+            if (position === 0) {
+
+                node = document.createElement('span');
+
+                node.className = color;
+
+                output.append(node);
+
+            }
+
+            if (reduced) {
+
+                node.textContent = line;
+
+                position = characters.length;
+
+            } else {
+
+                node.textContent += characters[position];
+
+                position++;
+
+            }
+
+            if (position >= characters.length) {
+
+                row++;
+
+                position = 0;
+
+            }
+
+            typingTimer = setTimeout(
+
+                type,
+
+                reduced
+
+                    ? 0
+
+                    : position === 0
+
+                        ? LINE_DELAY
+
+                        : TYPE_SPEED
+
+            );
 
         }
 
-
-        /* ------------------------------------------
-           04.4. Respostas simuladas
-        ------------------------------------------ */
-
-        else {
-
-            d.innerHTML = txt;
-
-            await wait(420);
-
-        }
-
-        b.scrollTop = b.scrollHeight;
+        type();
 
     }
 
 
-    /* ----------------------------------------------
-       04.5. Finalização
-    ---------------------------------------------- */
+    /* ==================================================
+       05. SELEÇÃO DE FUNCIONALIDADES
+    ================================================== */
 
-    if (my === tk) {
+    function select(index) {
 
-        b.insertAdjacentHTML(
+        const list = currentSamples();
 
-            'beforeend',
+        step = index;
 
-            '<div><span class="pr">❯</span> <i class="cu"></i></div>'
+        buttons.forEach((button, i) => {
+
+            const active = i === index;
+
+            button.classList.toggle('active', active);
+
+            button.setAttribute(
+                'aria-pressed',
+                String(active)
+            );
+
+        });
+
+        runTerminal(
+
+            list[index][0],
+
+            list[index][1]
 
         );
 
-        b.scrollTop = b.scrollHeight;
+    }
+
+
+    /* --------------------------------------------------
+       05.1. Construção dos botões
+    -------------------------------------------------- */
+
+    function renderButtons() {
+
+        controls.replaceChildren();
+
+        buttons.length = 0;
+
+        currentSamples().forEach(([name], index) => {
+
+            const button = document.createElement('button');
+
+            button.type = 'button';
+
+            button.className = 'btn';
+
+            button.textContent = name;
+
+            button.setAttribute(
+                'aria-pressed',
+                String(index === step)
+            );
+
+            button.classList.toggle(
+
+                'active',
+
+                index === step
+
+            );
+
+            button.addEventListener('click', () => {
+
+                select(index);
+
+            });
+
+            controls.append(button);
+
+            buttons.push(button);
+
+        });
 
     }
 
-}
 
+    /* ==================================================
+       06. CONTROLE AUTOMÁTICO
+    ================================================== */
 
-/* ==================================================
-   05. CRIAÇÃO DOS BOTÕES INTERATIVOS
-================================================== */
+    function updateToggle() {
 
-function initTerminal() {
+        toggle.textContent = playing
 
-    const t = document.getElementById('ttabs');
+            ? t('pause')
 
-    const term = document.getElementById('term');
+            : t('play');
 
-    if (!t || !term) return;
+        toggle.setAttribute(
+            'aria-pressed',
+            String(playing)
+        );
 
-    t.innerHTML = TS.map((x, i) =>
+    }
 
-        `<button type="button" role="tab" aria-selected="false" data-terminal="${i}">${x[0]}</button>`
+    toggle.addEventListener('click', () => {
 
-    ).join('');
+        playing = !playing;
 
+        updateToggle();
 
-    /* ----------------------------------------------
-       05.1. Eventos dos botões
-    ---------------------------------------------- */
+        if (
 
-    t.querySelectorAll('button').forEach(button => {
+            playing &&
 
-        button.addEventListener('click', () => {
+            nextStep !== Infinity
 
-            runT(Number(button.dataset.terminal));
+        ) {
 
-        });
+            nextStep = performance.now() + STEP_DELAY;
+
+        }
 
     });
 
 
-    /* ----------------------------------------------
-       06. OBSERVAÇÃO DA VISIBILIDADE
-    ---------------------------------------------- */
+    /* ==================================================
+       07. REPETIÇÃO AUTOMÁTICA
+    ================================================== */
 
-    if ('IntersectionObserver' in window) {
+    setInterval(() => {
 
-        const io = new IntersectionObserver(
+        const rect = terminal.getBoundingClientRect();
 
-            entries => {
+        const visible =
 
-                if (entries[0].isIntersecting) {
+            rect.bottom > 0 &&
 
-                    io.disconnect();
+            rect.top < innerHeight;
 
-                    if (tk === 0) {
+        if (
 
-                        runT(0);
+            playing &&
 
-                    }
+            visible &&
 
-                }
+            !document.hidden &&
 
-            },
+            performance.now() >= nextStep
 
-            {
-                threshold: .3
-            }
+        ) {
 
-        );
+            select(
 
-        io.observe(term);
+                (step + 1) % currentSamples().length
 
-    } else {
+            );
 
-        runT(0);
+        }
+
+    }, 100);
+
+
+    /* ==================================================
+       08. APRESENTAÇÃO INICIAL
+    ================================================== */
+
+    function showIntroduction() {
+
+        clearTimeout(typingTimer);
+
+        sequence++;
+
+        terminal.replaceChildren();
+
+        const command = document.createElement('span');
+
+        command.className = 'accent';
+
+        command.textContent =
+            '❯ python barbearia_v1.py\n\n';
+
+        const message = document.createElement('span');
+
+        message.textContent = getLanguage() === 'en'
+
+            ? 'Barbershop management system.\nSelect a feature below.\n\n'
+
+            : 'Sistema de gerenciamento de barbearia.\nSelecione uma funcionalidade abaixo.\n\n';
+
+        const cursor = document.createElement('span');
+
+        cursor.className = 'typing-cursor';
+
+        cursor.setAttribute('aria-hidden', 'true');
+
+        terminal.append(command, message, cursor);
+
+        nextStep = performance.now() + STEP_DELAY;
 
     }
 
-}
+
+    /* ==================================================
+       09. ATUALIZAÇÃO DO IDIOMA
+    ================================================== */
+
+    window.addEventListener('rfdev:languagechange', () => {
+
+        clearTimeout(typingTimer);
+
+        sequence++;
+
+        renderButtons();
+
+        updateToggle();
+
+        if (step >= 0) {
+
+            select(step);
+
+        } else {
+
+            showIntroduction();
+
+        }
+
+    });
 
 
-/* ==================================================
-   FIM DO ARQUIVO BARBEARIA-DEMO.JS
-================================================== */
+    /* ==================================================
+       10. INICIALIZAÇÃO
+    ================================================== */
+
+    renderButtons();
+
+    updateToggle();
+
+    showIntroduction();
+
+})();
