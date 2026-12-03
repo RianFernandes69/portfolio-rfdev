@@ -42,14 +42,6 @@
 
             orbitaStatus: "● EM HOMOLOGAÇÃO",
 
-            orbitaCoverAlt: "Página inicial com a identidade espacial e atalhos para o cardápio",
-
-            orbitaMenuGalleryAlt: "Cardápio com categorias e cartões de produtos",
-
-            orbitaCustomizeGalleryAlt: "Carrinho com adicionais e observação por unidade",
-
-            orbitaCheckoutGalleryAlt: "Checkout com pagamento e opções para preparar a mensagem do pedido",
-
             menuCart: 'Cardápio · Carrinho',
 
             flavor: 'Sabor em',
@@ -91,8 +83,6 @@
             technicalDetails: 'Detalhes técnicos',
 
             orbitaDetails: "HTML, CSS, SVG, JavaScript, IndexedDB e localStorage.",
-
-            orbitaPhotos: "Ver fotos do cardápio",
 
             barberTitle: 'Sistema de barbearia',
 
@@ -177,14 +167,6 @@
 
             orbitaStatus: "● IN ACCEPTANCE TESTING",
 
-            orbitaCoverAlt: "Home page with space-themed branding and menu shortcuts",
-
-            orbitaMenuGalleryAlt: "Menu with category navigation and product cards",
-
-            orbitaCustomizeGalleryAlt: "Cart with add-ons and a note for an individual item",
-
-            orbitaCheckoutGalleryAlt: "Checkout with payment and options to prepare the order message",
-
             menuCart: 'Menu · Cart',
 
             flavor: 'Flavor in',
@@ -226,8 +208,6 @@
             technicalDetails: 'Technical details',
 
             orbitaDetails: "HTML, CSS, SVG, JavaScript, IndexedDB and localStorage.",
-
-            orbitaPhotos: "View menu screenshots",
 
             barberTitle: 'Barbershop system',
 
@@ -338,10 +318,6 @@
 
             });
 
-
-        root.querySelectorAll('[data-i18n-alt]').forEach(image => {
-            image.alt = t(image.dataset.i18nAlt);
-        });
     }
 
 
