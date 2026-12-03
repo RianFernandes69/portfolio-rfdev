@@ -38,53 +38,9 @@
 
             selectedWork: 'Trabalhos selecionados.',
 
-            orbitaDescription: "Cardápio digital e preparação de pedidos para uma hamburgueria de Tianguá, Ceará.",
+            orbitaDescription: "Cardápio digital para uma hamburgueria de Tianguá, Ceará.",
 
             orbitaStatus: "● EM HOMOLOGAÇÃO",
-
-            orbitaExplore: "Explorar projeto",
-
-            orbitaDemo: "Demonstração interativa",
-
-            orbitaSource: "Ver código-fonte",
-
-            orbitaCase: "Órbita 088 em estudo de caso",
-
-            orbitaBrief: "Do cardápio ao pedido",
-
-            orbitaBriefText: "A hamburgueria precisava apresentar o cardápio no celular e organizar escolhas de lanches, adicionais e entrega antes do atendimento pelo WhatsApp. A identidade combina preto, dourado, laranja e vermelho com referências espaciais.",
-
-            orbitaChallenge: "O desafio da personalização",
-
-            orbitaChallengeText: "Duas unidades do mesmo lanche podem ter valores e observações diferentes. O carrinho agrupa produtos e variantes, preserva os adicionais de cada unidade e permite escolher qual remover.",
-
-            orbitaFeatures: "Funcionalidades implementadas",
-
-            orbitaCatalog: "Busca, categorias fixas e catálogo responsivo, com atalhos para o carrinho no celular.",
-
-            orbitaCheckout: "Entrega em Tianguá ou retirada, regras de horário e taxa, quatro formas de pagamento e validação de troco.",
-
-            orbitaWhatsApp: "Revisão do pedido e mensagem pronta para enviar ou copiar. A hamburgueria confirma o pedido na conversa.",
-
-            orbitaTech: "Decisões técnicas",
-
-            orbitaTechText: "HTML, CSS, SVG e JavaScript em módulos nativos. IndexedDB e localStorage mantêm o carrinho sincronizado entre abas. Valores são calculados em centavos, e imagens WebP responsivas reduzem o volume transferido.",
-
-            orbitaResult: "Resultado e próximos passos",
-
-            orbitaResultText: "O fluxo responsivo funciona da navegação ao preparo da mensagem e está em homologação. A publicação comercial depende da validação do estabelecimento. API, persistência no servidor e painel administrativo são possibilidades de evolução.",
-
-            orbitaViews: "Interfaces do cardápio",
-
-            orbitaCaptureNote: "Capturas da aplicação original em execução local. O checkout usa dados fictícios, e a abertura do WhatsApp foi interceptada no teste.",
-
-            orbitaFlow: "Ver categorias, personalização e checkout",
-
-            orbitaMenuGallery: "Categorias e produtos",
-
-            orbitaCustomizeGallery: "Carrinho e personalização",
-
-            orbitaCheckoutGallery: "Preparação para WhatsApp",
 
             orbitaCoverAlt: "Página inicial com a identidade espacial e atalhos para o cardápio",
 
@@ -134,7 +90,9 @@
 
             technicalDetails: 'Detalhes técnicos',
 
-            orbitaDetails: "Prévia do catálogo, das etapas e do carrinho em um ambiente simulado. Itens e valores são ilustrativos. Nenhum pedido real é enviado.",
+            orbitaDetails: "HTML, CSS, SVG, JavaScript, IndexedDB e localStorage.",
+
+            orbitaPhotos: "Ver fotos do cardápio",
 
             barberTitle: 'Sistema de barbearia',
 
@@ -215,53 +173,9 @@
 
             selectedWork: 'Selected work.',
 
-            orbitaDescription: "Digital menu and order preparation for a burger restaurant in Tianguá, Ceará.",
+            orbitaDescription: "Digital menu for a burger restaurant in Tianguá, Ceará.",
 
             orbitaStatus: "● IN ACCEPTANCE TESTING",
-
-            orbitaExplore: "Explore the project",
-
-            orbitaDemo: "Interactive demo",
-
-            orbitaSource: "View source code",
-
-            orbitaCase: "Órbita 088 case study",
-
-            orbitaBrief: "From menu to order",
-
-            orbitaBriefText: "The restaurant needed a mobile menu that organized burger choices, add-ons and fulfillment before the WhatsApp conversation. Its space-inspired identity pairs black, gold, orange and red.",
-
-            orbitaChallenge: "The customization challenge",
-
-            orbitaChallengeText: "Two units of the same burger can have different prices and notes. The cart groups products and variants, retains each unit’s add-ons and lets customers choose which unit to remove.",
-
-            orbitaFeatures: "Implemented features",
-
-            orbitaCatalog: "Search, sticky category navigation and a responsive catalog with mobile cart shortcuts.",
-
-            orbitaCheckout: "Delivery in Tianguá or pickup, business hours and delivery fees, four payment methods and change validation.",
-
-            orbitaWhatsApp: "Order review and a message ready to send or copy. The restaurant confirms the order in the conversation.",
-
-            orbitaTech: "Technical decisions",
-
-            orbitaTechText: "HTML, CSS, SVG and native JavaScript modules. IndexedDB and localStorage keep the cart in sync across tabs. Prices are calculated in cents, and responsive WebP images reduce transfer size.",
-
-            orbitaResult: "Outcome and next steps",
-
-            orbitaResultText: "The responsive flow runs from browsing through message preparation and is in acceptance testing. Commercial launch requires the restaurant’s approval. A server API, server-side storage and an admin dashboard are future directions.",
-
-            orbitaViews: "Menu interfaces",
-
-            orbitaCaptureNote: "Screenshots of the original app running locally. Checkout uses fictional data, and the WhatsApp launch was intercepted during testing.",
-
-            orbitaFlow: "See categories, customization and checkout",
-
-            orbitaMenuGallery: "Categories and products",
-
-            orbitaCustomizeGallery: "Cart and customization",
-
-            orbitaCheckoutGallery: "Preparing a WhatsApp order",
 
             orbitaCoverAlt: "Home page with space-themed branding and menu shortcuts",
 
@@ -311,7 +225,9 @@
 
             technicalDetails: 'Technical details',
 
-            orbitaDetails: "Preview the catalog, steps and cart in a simulated environment. Items and prices are illustrative. No real orders are sent.",
+            orbitaDetails: "HTML, CSS, SVG, JavaScript, IndexedDB and localStorage.",
+
+            orbitaPhotos: "View menu screenshots",
 
             barberTitle: 'Barbershop system',
 
