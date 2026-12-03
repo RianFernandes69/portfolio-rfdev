@@ -64,6 +64,8 @@
 
             sourceCode: 'Código ↗',
 
+            orbitaTryMenu: 'Testar cardápio',
+
             mobileLabel: 'DEMONSTRAÇÃO MOBILE',
 
             mobileTitle: 'Órbita 088 no celular.',
@@ -188,6 +190,8 @@
             closeMobile: '▯ Close mobile demo',
 
             sourceCode: 'Source code ↗',
+
+            orbitaTryMenu: 'Try menu',
 
             mobileLabel: 'MOBILE DEMO',
 
