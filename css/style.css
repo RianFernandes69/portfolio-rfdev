@@ -249,7 +249,7 @@ p {
     display: grid;
 
     grid-template-columns:
-        minmax(0, 1.1fr)
+        minmax(min-content, .86fr)
         minmax(0, 1fr);
 
     align-items: center;
@@ -328,15 +328,14 @@ p {
 /* --------------------------------------------------
    05.1. Avatar
 
-   Fundo uniforme e máscara de bordas independentes.
-   O centro da imagem permanece totalmente visível.
+   O WebP inclui transparência gradual nas bordas.
 -------------------------------------------------- */
 
 .hero-avatar {
     display: block;
 
     width: 100%;
-    max-width: 520px;
+    max-width: 720px;
 
     height: auto;
 
@@ -349,42 +348,6 @@ p {
     border: 0;
 
     box-shadow: none;
-
-    -webkit-mask-image:
-        linear-gradient(
-            to right,
-            transparent,
-            #000 8%,
-            #000 92%,
-            transparent
-        ),
-        linear-gradient(
-            to bottom,
-            transparent,
-            #000 6%,
-            #000 94%,
-            transparent
-        );
-
-    mask-image:
-        linear-gradient(
-            to right,
-            transparent,
-            #000 8%,
-            #000 92%,
-            transparent
-        ),
-        linear-gradient(
-            to bottom,
-            transparent,
-            #000 6%,
-            #000 94%,
-            transparent
-        );
-
-    -webkit-mask-composite: source-in;
-
-    mask-composite: intersect;
 
     animation: avatarEnter .9s ease .15s both;
 }
@@ -1827,14 +1790,6 @@ p {
    19. RESPONSIVIDADE — TABLETS
 ================================================== */
 
-@media (width > 900px) {
-
-    .hero-avatar {
-        max-width: 550px;
-    }
-
-}
-
 @media (max-width: 900px) {
 
     .wrap {
@@ -1842,6 +1797,10 @@ p {
     }
 
     .hero {
+        grid-template-columns:
+            minmax(min(365px, 54%), .86fr)
+            minmax(0, 1fr);
+
         min-height: 420px;
 
         gap: 15px;
@@ -1916,10 +1875,10 @@ p {
 
     .hero {
         grid-template-columns:
-            minmax(min-content, .76fr)
+            min-content
             minmax(0, 1fr);
 
-        gap: 16px 8px;
+        gap: 16px 4px;
 
         min-height: auto;
 
@@ -1960,7 +1919,7 @@ p {
         grid-row: 2;
 
         width: 100%;
-        max-width: 325px;
+        max-width: 430px;
 
         align-self: center;
         justify-self: center;
