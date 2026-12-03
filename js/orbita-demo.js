@@ -33,7 +33,7 @@
 
     const buttons = [...$('#steps').children];
 
-    const burger = $('.burger').outerHTML;
+    const burgerVariants = ['classic', 'bacon', 'double'];
 
 
     /* ==================================================
@@ -58,7 +58,7 @@
 
             <div class="food">
 
-                ${burger}
+                ${burgerImage(burgerVariants[index], 'class="burger"')}
 
                 ${name}<br>
 
@@ -350,6 +350,8 @@
 
             name: 'Supernova',
 
+            illustration: 'double',
+
             enName: 'Supernova',
 
             pt: 'Blend duplo, cheddar e bacon crocante',
@@ -461,55 +463,54 @@
        05. ILUSTRAÇÕES DO CARDÁPIO
     ================================================== */
 
-    function burgerImage(width) {
-
-        return `
-
-            <svg
-                viewBox="0 0 80 60"
-                width="${width}"
-                aria-hidden="true"
-            >
-
-                <path
-                    d="M8 28a32 24 0 0 1 64 0z"
-                    fill="#E08A2E"
-                />
-
-                <circle cx="26" cy="15" r="1.6" fill="#F5D9A8"/>
-                <circle cx="40" cy="11" r="1.6" fill="#F5D9A8"/>
-                <circle cx="54" cy="16" r="1.6" fill="#F5D9A8"/>
-
-                <rect
-                    x="6" y="30"
-                    width="68" height="5"
-                    rx="2.5"
-                    fill="#6EBF3A"
-                />
-
-                <rect
-                    x="8" y="35"
-                    width="64" height="9"
-                    rx="4.5"
-                    fill="#5A2E1B"
-                />
-
-                <rect
-                    x="6" y="44"
-                    width="68" height="4"
-                    rx="2"
-                    fill="#F5C242"
-                />
-
-                <path
-                    d="M8 48h64a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z"
-                    fill="#E08A2E"
-                />
-
-            </svg>
-
+    function burgerArtwork(variant) {
+        const double = variant === 'double';
+        const patty = `
+            <path fill="#69361B" d="M18 48h64q9 0 9 7t-9 7H18q-9 0-9-7t9-7Z"/>
+            <path stroke="#935432" stroke-width="1.5" fill="none" d="M16 54q4-3 12-2m44 1q9-1 12 2"/>
+        `;
+        const cheese = `
+            <path fill="#F7B522" d="M12 48h76q0 4-5 4H69q-8 0-15 7-4 4-8 0-7-7-15-7H17q-5 0-5-4Z"/>
+            <path fill="none" stroke="#FFD36A" stroke-width="1.1" d="M37 52q6 2 10 6"/>
+        `;
+        const bacon = `
+            <path fill="#BD4528" d="M7 47q4-5 10-2l4 2q4 2 8 0l8-3v5l-7 4q-5 2-10 0l-5-3q-3-1-6 1Zm56-3 8 3q4 2 8 0l4-2q6-3 10 2l-2 4q-3-2-6-1l-5 3q-5 2-10 0l-7-4Z"/>
+            <path fill="none" stroke="#F99B67" stroke-width="1.4" d="M11 47q3-1 8 2t12 0m38 0q7 3 12 0t8-2"/>
         `;
 
+        return `
+            <g transform="${double ? 'translate(4 3) scale(.92)' : 'translate(0 0)'}">
+                <ellipse cx="50" cy="69" rx="45" ry="4" fill="#120907" opacity=".45"/>
+                <g stroke="#321805" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path fill="#E98A25" d="M11 59h78q1 10-11 10H22q-12 0-11-10Z"/>
+                    <path stroke="#F9AD4B" stroke-width="1.5" fill="none" d="M16 63q3 3 8 3h49"/>
+                    ${patty}
+                    ${cheese}
+                    ${variant === 'bacon' ? bacon : ''}
+                    ${double ? `<g transform="translate(0 -10)">${patty}${cheese}</g>` : ''}
+                    <g transform="translate(0 ${double ? -10 : 0})">
+                        <path fill="#D7462C" d="M12 39h76q3 0 3 5t-5 5H14q-5 0-5-5t3-5Z"/>
+                        <path fill="none" stroke="#F98455" stroke-width="1.4" d="M15 44h18m34 0h17"/>
+                        <path fill="#659C28" d="M12 33h76q7 0 7 5t-6 5q-5 0-10-3-3-2-7 0-6 5-13 1-4-3-8 0-5 4-11 0-4-3-8 0-6 4-13 0-3-2-7 0-7 4-7-3 0-5 7-5Z"/>
+                        <path fill="none" stroke="#9BC443" stroke-width="1.4" d="M10 38q3-3 8-1m64 0q5-2 8 1"/>
+                        <path fill="#F19D30" d="M11 33C11 24 25 8 50 8S89 24 89 33q0 4-5 4H16q-5 0-5-4Z"/>
+                        <path fill="#D77B1F" stroke="none" d="M13 32c8 3 52 4 69-2l3-2 2 5q0 2-3 2H16q-3 0-3-3Z"/>
+                        <path fill="none" stroke="#FFD183" stroke-width="1.7" d="M16 29C21 18 34 12 49 11"/>
+                        <path fill="none" stroke="#FFE0A7" stroke-width="2.1" d="m25 27 2-2m7-6 2-1m8 9 2-2m4-9 1 2m11 1 2 1m-4 7 2 2m11-5 2 2"/>
+                    </g>
+                </g>
+            </g>
+            ${variant === 'hero' ? `
+                <path fill="none" stroke="#FFB253" stroke-width="2.2" stroke-linecap="round"
+                    d="m84 13 2-6m4 10 5-4m-2 10 5-1"/>
+            ` : ''}
+        `;
+    }
+
+    function burgerImage(variant, attributes, viewBox = '0 0 100 75') {
+        return `<svg viewBox="${viewBox}" aria-hidden="true" ${attributes}>
+            ${burgerArtwork(variant)}
+        </svg>`;
     }
 
 
@@ -561,7 +562,7 @@
 
                 <div>
 
-                    ${burgerImage(62)}
+                    ${burgerImage(product.illustration ?? 'classic', 'width="62"')}
 
                 </div>
 
@@ -630,7 +631,7 @@
 
                     <div class="od-bg">
 
-                        ${burgerImage(150)}
+                        ${burgerImage('hero', 'width="150"', '-2 -3 112 84')}
 
                     </div>
 
@@ -1178,6 +1179,8 @@
     /* ==================================================
        14. INICIALIZAÇÃO
     ================================================== */
+
+    $('.burger').innerHTML = burgerArtwork('hero');
 
     renderProducts();
 
