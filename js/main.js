@@ -421,67 +421,113 @@
        03. NAVEGAÇÃO ATIVA
     ================================================== */
 
-    const navLinks = [
-
-        ...document.querySelectorAll('.navlinks a')
-
-    ];
+    const header = document.querySelector('#site-header');
+    const navLinks = header.querySelector('.navlinks');
+    const navigation = [...navLinks.querySelectorAll('a')].map(link => ({
+        link,
+        section: document.getElementById(link.hash.slice(1))
+    }));
+    const scroller = document.scrollingElement;
+    let activeLink;
+    let requestedHash = location.hash;
+    let settledScrollTop;
+    let navigationFrame;
 
     function updateNavigation() {
+        const anchorOffset = parseFloat(getComputedStyle(scroller).scrollPaddingTop);
+        const sectionThreshold = Math.max(anchorOffset + 18, scroller.clientHeight * .35);
+        const atBottom = scroller.scrollTop > 0 &&
+            scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop <= 2;
 
-        let current = 'inicio';
+        const requested = navigation.find(({ link }) => link.hash === requestedHash);
 
-        navLinks.forEach(link => {
+        // Native anchors can share the same final scroll position on tall screens.
+        const current = requested ?? (atBottom
+            ? navigation.at(-1)
+            : navigation.findLast(({ section }) =>
+                section.getBoundingClientRect().top <= sectionThreshold
+            ) ?? navigation[0]);
 
-            const section = document.getElementById(
-                link.hash.slice(1)
-            );
+        if (activeLink !== current.link) {
+            activeLink?.removeAttribute('aria-current');
+            activeLink = current.link;
+            activeLink.setAttribute('aria-current', 'location');
+        }
 
-            if (
-                section &&
-                section.getBoundingClientRect().top <= 150
-            ) {
+        const headerBounds = header.getBoundingClientRect();
+        const navBounds = navLinks.getBoundingClientRect();
+        const linkBounds = activeLink.getBoundingClientRect();
+        const left = Math.max(linkBounds.left, navBounds.left);
+        const right = Math.min(linkBounds.right, navBounds.right);
+        const width = Math.min(52, Math.max(0, right - left));
+        const x = (left + right - width) / 2 - headerBounds.left;
 
-                current = section.id;
-
-            }
-
-        });
-
-        navLinks.forEach(link => {
-
-            const active = link.hash === '#' + current;
-
-            link.classList.toggle('active', active);
-
-            if (active) {
-
-                link.setAttribute(
-                    'aria-current',
-                    'location'
-                );
-
-            } else {
-
-                link.removeAttribute('aria-current');
-
-            }
-
-        });
-
+        header.style.setProperty('--nav-indicator-x', `${x}px`);
+        header.style.setProperty('--nav-indicator-width', `${width}px`);
     }
 
-    window.addEventListener(
-        'scroll',
-        updateNavigation,
-        { passive: true }
-    );
+    function scheduleNavigationUpdate() {
+        if (navigationFrame) return;
 
-    window.addEventListener(
-        'resize',
-        updateNavigation
-    );
+        navigationFrame = requestAnimationFrame(() => {
+            navigationFrame = undefined;
+            updateNavigation();
+        });
+    }
 
+    function releaseRequestedSection() {
+        requestedHash = '';
+        settledScrollTop = undefined;
+        scheduleNavigationUpdate();
+    }
+
+    function selectAnchor(hash) {
+        requestedHash = hash;
+        settledScrollTop = undefined;
+
+        const requested = navigation.find(({ link }) => link.hash === hash);
+        if (requested) {
+            const offset = parseFloat(getComputedStyle(scroller).scrollPaddingTop);
+            const top = scroller.scrollTop + requested.section.getBoundingClientRect().top - offset;
+            const destination = Math.max(0, Math.min(top, scroller.scrollHeight - scroller.clientHeight));
+            if (Math.abs(destination - scroller.scrollTop) <= 2) {
+                settledScrollTop = scroller.scrollTop;
+            }
+        }
+
+        scheduleNavigationUpdate();
+    }
+
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+
+        if (link && !event.defaultPrevented && !event.metaKey &&
+            !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            selectAnchor(link.hash);
+        }
+    });
+
+    window.addEventListener('hashchange', () => selectAnchor(location.hash));
+    window.addEventListener('scroll', () => {
+        if (settledScrollTop !== undefined && scroller.scrollTop !== settledScrollTop) {
+            releaseRequestedSection();
+        }
+        scheduleNavigationUpdate();
+    }, { passive: true });
+    document.addEventListener('scrollend', () => {
+        if (requestedHash) settledScrollTop = scroller.scrollTop;
+    });
+    window.addEventListener('wheel', releaseRequestedSection, { passive: true });
+    window.addEventListener('touchmove', releaseRequestedSection, { passive: true });
+    window.addEventListener('keydown', event => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+            releaseRequestedSection();
+        }
+    });
+    window.addEventListener('resize', scheduleNavigationUpdate);
+    window.addEventListener('rfdev:languagechange', scheduleNavigationUpdate);
+    navLinks.addEventListener('scroll', scheduleNavigationUpdate, { passive: true });
+    document.fonts.ready.then(scheduleNavigationUpdate);
 
     /* ==================================================
        04. ANIMAÇÕES DE ENTRADA

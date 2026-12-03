@@ -134,6 +134,22 @@ p {
     border-bottom: 1px solid var(--line);
 }
 
+#site-header::after {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: var(--nav-indicator-width, 0px);
+    height: 2px;
+    content: "";
+    pointer-events: none;
+
+    background: var(--accent);
+    box-shadow: 0 0 4px rgb(56 189 248 / 28%);
+
+    transform: translateX(var(--nav-indicator-x, 0px));
+    transition: transform .3s ease, width .3s ease;
+}
+
 #site-header nav {
     display: flex;
 
@@ -173,8 +189,11 @@ p {
     transition: color .2s ease;
 }
 
-.navlinks a:hover,
-.navlinks a.active {
+.navlinks a:hover {
+    color: var(--text);
+}
+
+.navlinks a[aria-current="location"] {
     color: var(--accent);
 }
 
