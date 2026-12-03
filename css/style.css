@@ -2292,6 +2292,123 @@ p {
 }
 
 
+/* Estudo de caso da Órbita 088 */
+.orbita-case-body {
+    display: grid;
+    gap: 16px;
+    padding: 0 clamp(12px, 3vw, 24px) 20px;
+}
+
+.orbita-case-body :is(h4, h5, p, figure) {
+    margin: 0;
+}
+
+.orbita-case-body h4 {
+    font-size: clamp(18px, 3vw, 22px);
+}
+
+.orbita-case-body h5 {
+    font-size: 15px;
+}
+
+.orbita-case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.orbita-screens {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 25%);
+    gap: clamp(8px, 2vw, 20px);
+    align-items: start;
+    padding: clamp(8px, 2vw, 20px);
+    background: #15100e;
+    border: 1px solid #3d2b20;
+    border-radius: 12px;
+}
+
+.orbita-device a {
+    display: block;
+    padding: 6px;
+    border: 1px solid #634431;
+    border-radius: 10px;
+    background: #211915;
+}
+
+.orbita-device img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.orbita-device--mobile {
+    justify-self: center;
+    max-width: 200px;
+}
+
+.orbita-device--mobile a {
+    border-radius: 14px;
+}
+
+.orbita-device figcaption {
+    margin-top: 6px;
+    color: #f3d58a;
+    font: 11px var(--mono);
+    text-align: center;
+}
+
+.orbita-case-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.orbita-case-grid > div,
+.orbita-gallery {
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.orbita-case-grid :is(p, ul) {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+.orbita-case-grid ul {
+    padding-inline-start: 1.2em;
+}
+
+.orbita-case-grid p + h5 {
+    margin-top: 12px;
+}
+
+.orbita-gallery summary {
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.orbita-gallery h5 {
+    margin: 14px 0 7px;
+}
+
+@media (max-width: 700px) {
+    .orbita-case-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .orbita-screens {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .orbita-device--mobile {
+        width: min(100%, 200px);
+    }
+}
+
 /* ==================================================
    FIM DO ARQUIVO STYLE.CSS
 ================================================== */

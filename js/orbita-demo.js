@@ -216,7 +216,7 @@
             contact: 'Contato',
 
             notice:
-                'Demonstração conceitual · itens e valores ilustrativos · carrinho planejado, simulado aqui.',
+                'Demonstração interativa · itens e valores ilustrativos · nenhum pedido real é enviado.',
 
             all: 'Todos',
 
@@ -274,7 +274,7 @@
             contact: 'Contact',
 
             notice:
-                'Conceptual demo · illustrative products and prices · planned cart functionality simulated here.',
+                'Interactive demo · illustrative products and prices · no real orders are sent.',
 
             all: 'All',
 
