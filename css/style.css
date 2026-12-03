@@ -1827,6 +1827,14 @@ p {
    19. RESPONSIVIDADE — TABLETS
 ================================================== */
 
+@media (width > 900px) {
+
+    .hero-avatar {
+        max-width: 550px;
+    }
+
+}
+
 @media (max-width: 900px) {
 
     .wrap {
@@ -1908,7 +1916,7 @@ p {
 
     .hero {
         grid-template-columns:
-            minmax(0, 1.2fr)
+            minmax(min-content, .76fr)
             minmax(0, 1fr);
 
         gap: 16px 8px;
@@ -1952,7 +1960,7 @@ p {
         grid-row: 2;
 
         width: 100%;
-        max-width: 260px;
+        max-width: 325px;
 
         align-self: center;
         justify-self: center;
