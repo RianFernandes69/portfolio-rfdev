@@ -414,12 +414,6 @@ p {
         color .2s ease;
 }
 
-.btn.orbita-menu-link {
-    color: var(--accent);
-    border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
-}
-
-
 .btn.active,
 .btn[aria-pressed="true"].active {
     color: var(--accent);
