@@ -30,7 +30,7 @@ tablets e smartphones.
 - Menu de navegação mobile
 - Alternância entre português e inglês
 - Terminal interativo de competências
-- Demonstração conceitual da Órbita 088
+- Estudo de caso do Órbita 088 com demonstração interativa e acesso ao Cardápio em homologação
 - Simulação do sistema de barbearia desenvolvido em Python
 - Trajetória profissional
 - Formação e qualificações
@@ -40,12 +40,13 @@ tablets e smartphones.
 
 ### Órbita 088
 
-Plataforma comercial em desenvolvimento para uma
-hamburgueria real localizada em Tianguá, Ceará.
+Cardápio digital e painel Mission Control para uma hamburgueria de Tianguá, Ceará. O cliente monta seu pedido e o encaminha pelo WhatsApp. O painel gerencia pedidos, catálogo, equipe, relatórios e avaliações.
 
-Repositório:
+**Status** · Homologação técnica concluída. O projeto está pronto para apresentação ao proprietário e aguarda aceite comercial.
 
-https://github.com/RianFernandes69/orbita-088
+- [Cardápio em homologação](https://orbita088-homologacao.vercel.app/homologacao/)
+- [Código e documentação da versão de homologação](https://github.com/RianFernandes69/orbita-088/tree/qa/orbita-088-candidata-final)
+- [Commit auditado](https://github.com/RianFernandes69/orbita-088/commit/ec8be8ddadedffb8fdfc248dce07881db1cd286c)
 
 ### Sistema de gerenciamento de barbearia
 
@@ -61,7 +62,7 @@ https://github.com/RianFernandes69/sistema-barbearia
 As interfaces apresentadas no portfólio são
 demonstrações conceituais.
 
-A demonstração da Órbita 088 não envia pedidos reais.
+A demonstração incorporada do Órbita 088 simula o carrinho. O link para o Cardápio abre a homologação em uma aba separada.
 
 O terminal da barbearia simula funcionalidades do
 sistema Python utilizando JavaScript, sem executar

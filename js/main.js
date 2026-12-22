@@ -38,9 +38,9 @@
 
             selectedWork: 'Trabalhos selecionados.',
 
-            orbitaDescription: "Cardápio digital para uma hamburgueria de Tianguá, Ceará.",
+            orbitaDescription: "Cardápio digital e painel de gestão para uma hamburgueria de Tianguá, Ceará.",
 
-            orbitaStatus: "● EM HOMOLOGAÇÃO",
+            orbitaStatus: "● PRONTO PARA APRESENTAÇÃO",
 
             menuCart: 'Cardápio · Carrinho',
 
@@ -64,7 +64,7 @@
 
             sourceCode: 'Código ↗',
 
-            orbitaTryMenu: 'Testar cardápio',
+            orbitaTryMenu: 'Ver cardápio em homologação',
 
             mobileLabel: 'DEMONSTRAÇÃO MOBILE',
 
@@ -84,7 +84,7 @@
 
             technicalDetails: 'Detalhes técnicos',
 
-            orbitaDetails: "HTML, CSS, SVG, JavaScript, IndexedDB e localStorage.",
+            orbitaDetails: "Cardápio em HTML, CSS e JavaScript com IndexedDB. Mission Control em Python, FastAPI e PostgreSQL.",
 
             barberTitle: 'Sistema de barbearia',
 
@@ -165,9 +165,9 @@
 
             selectedWork: 'Selected work.',
 
-            orbitaDescription: "Digital menu for a burger restaurant in Tianguá, Ceará.",
+            orbitaDescription: "Digital menu and operations dashboard for a burger restaurant in Tianguá, Ceará.",
 
-            orbitaStatus: "● IN ACCEPTANCE TESTING",
+            orbitaStatus: "● READY FOR DEMO",
 
             menuCart: 'Menu · Cart',
 
@@ -191,7 +191,7 @@
 
             sourceCode: 'Source code ↗',
 
-            orbitaTryMenu: 'Try menu',
+            orbitaTryMenu: 'Open staging menu',
 
             mobileLabel: 'MOBILE DEMO',
 
@@ -211,7 +211,7 @@
 
             technicalDetails: 'Technical details',
 
-            orbitaDetails: "HTML, CSS, SVG, JavaScript, IndexedDB and localStorage.",
+            orbitaDetails: "HTML, CSS, and JavaScript menu with IndexedDB. Mission Control uses Python, FastAPI, and PostgreSQL.",
 
             barberTitle: 'Barbershop system',
 
