@@ -100,8 +100,7 @@ Projeto preparado para hospedagem estática na Vercel.
 
 Rian Fernandes
 
-GitHub:
-https://github.com/RianFernandes69
+[Perfil e projetos no GitHub](https://github.com/RianFernandes69/RianFernandes69) · [Portfólio publicado](https://rianfernandes-dev.vercel.app/)
 
 LinkedIn:
 https://www.linkedin.com/in/rian-fernandes-227218297/
